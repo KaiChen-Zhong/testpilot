@@ -1,0 +1,42 @@
+[project]
+name = "testpilot-qa"
+version = "0.1.0"
+description = "Requirements-driven test generation and verified Playwright locator repair"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "httpx>=0.28,<1",
+    "langgraph>=1.1,<2",
+    "langgraph-checkpoint-sqlite>=3,<4",
+    "mcp>=1.24,<2",
+    "pillow>=11,<13",
+    "playwright>=1.51,<2",
+    "pydantic>=2.11,<3",
+    "pytest>=8,<10",
+    "tree-sitter>=0.25,<0.26",
+    "tree-sitter-python>=0.25,<0.26",
+]
+
+[project.scripts]
+testpilot = "testpilot.cli:main"
+testpilot-mcp = "testpilot.mcp_server:main"
+
+[dependency-groups]
+dev = ["coverage>=7.8,<8", "mutmut>=3.5,<4", "pytest-timeout>=2.4,<3", "ruff>=0.14,<1"]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/testpilot"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+
+[tool.ruff]
+line-length = 100
+extend-exclude = [".testpilot"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]

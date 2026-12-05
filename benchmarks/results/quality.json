@@ -1,0 +1,61 @@
+{
+  "generated_cases": 12,
+  "generation_ms": 2.149,
+  "schema_version": 1,
+  "source_sha256": "bcd86cf8b780d8e67ee196d727d8a36c424e4742e43e00cdab9052609feef906",
+  "suites": {
+    "generated": {
+      "branch": {
+        "hit": 8,
+        "total": 8
+      },
+      "line": {
+        "hit": 12,
+        "total": 12
+      },
+      "mutation": {
+        "check_was_interrupted_by_user": 0,
+        "denominator": 57,
+        "killed": 57,
+        "no_tests": 0,
+        "score": 1.0,
+        "segfault": 0,
+        "skipped": 0,
+        "survived": 0,
+        "suspicious": 0,
+        "timeout": 0,
+        "total": 57
+      },
+      "suite_runtime_seconds": 1.349
+    },
+    "manual": {
+      "branch": {
+        "hit": 7,
+        "total": 8
+      },
+      "line": {
+        "hit": 11,
+        "total": 12
+      },
+      "mutation": {
+        "check_was_interrupted_by_user": 0,
+        "denominator": 57,
+        "killed": 43,
+        "no_tests": 0,
+        "score": 0.75439,
+        "segfault": 0,
+        "skipped": 0,
+        "survived": 14,
+        "suspicious": 0,
+        "timeout": 0,
+        "total": 57
+      },
+      "suite_runtime_seconds": 1.377
+    }
+  },
+  "tools": {
+    "coverage": "7.18.0",
+    "mutmut": "3.10.0",
+    "pytest": "9.2.0"
+  }
+}

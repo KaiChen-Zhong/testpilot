@@ -1,0 +1,186 @@
+{
+  "browser": "chromium",
+  "matched_labels": 10,
+  "platform": "Darwin",
+  "repair_confusion": {
+    "fn": 0,
+    "fp": 0,
+    "tn": 7,
+    "tp": 3
+  },
+  "repair_precision": 1.0,
+  "repair_recall": 1.0,
+  "rows": [
+    {
+      "actual": {
+        "category": "none",
+        "locator": null,
+        "status": "passed"
+      },
+      "artifact": "original/ui-result.json",
+      "expected": {
+        "category": "none",
+        "locator": null,
+        "status": "passed"
+      },
+      "initial_outcome": "passed",
+      "reason": "initial_pass",
+      "seconds": 0.632,
+      "variant": "original"
+    },
+    {
+      "actual": {
+        "category": "script_issue",
+        "locator": "order-cancel-v2",
+        "status": "healed"
+      },
+      "artifact": "renamed/ui-result.json",
+      "expected": {
+        "category": "script_issue",
+        "locator": "order-cancel-v2",
+        "status": "healed"
+      },
+      "initial_outcome": "locator_missing",
+      "reason": "repair_verified",
+      "seconds": 0.719,
+      "variant": "renamed"
+    },
+    {
+      "actual": {
+        "category": "script_issue",
+        "locator": "void-order",
+        "status": "healed"
+      },
+      "artifact": "relocated/ui-result.json",
+      "expected": {
+        "category": "script_issue",
+        "locator": "void-order",
+        "status": "healed"
+      },
+      "initial_outcome": "locator_missing",
+      "reason": "repair_verified",
+      "seconds": 0.732,
+      "variant": "relocated"
+    },
+    {
+      "actual": {
+        "category": "script_issue",
+        "locator": "cancel-action-v4",
+        "status": "healed"
+      },
+      "artifact": "restyled/ui-result.json",
+      "expected": {
+        "category": "script_issue",
+        "locator": "cancel-action-v4",
+        "status": "healed"
+      },
+      "initial_outcome": "locator_missing",
+      "reason": "repair_verified",
+      "seconds": 0.719,
+      "variant": "restyled"
+    },
+    {
+      "actual": {
+        "category": "script_issue",
+        "locator": null,
+        "status": "failed"
+      },
+      "artifact": "ambiguous/ui-result.json",
+      "expected": {
+        "category": "script_issue",
+        "locator": null,
+        "status": "failed"
+      },
+      "initial_outcome": "locator_missing",
+      "reason": "ambiguous_candidates",
+      "seconds": 0.645,
+      "variant": "ambiguous"
+    },
+    {
+      "actual": {
+        "category": "script_issue",
+        "locator": null,
+        "status": "failed"
+      },
+      "artifact": "missing/ui-result.json",
+      "expected": {
+        "category": "script_issue",
+        "locator": null,
+        "status": "failed"
+      },
+      "initial_outcome": "locator_missing",
+      "reason": "below_confidence_threshold",
+      "seconds": 0.549,
+      "variant": "missing"
+    },
+    {
+      "actual": {
+        "category": "script_issue",
+        "locator": null,
+        "status": "failed"
+      },
+      "artifact": "duplicate_legacy/ui-result.json",
+      "expected": {
+        "category": "script_issue",
+        "locator": null,
+        "status": "failed"
+      },
+      "initial_outcome": "locator_non_unique",
+      "reason": "locator_non_unique",
+      "seconds": 0.29,
+      "variant": "duplicate_legacy"
+    },
+    {
+      "actual": {
+        "category": "product_defect",
+        "locator": null,
+        "status": "failed"
+      },
+      "artifact": "product_bug/ui-result.json",
+      "expected": {
+        "category": "product_defect",
+        "locator": null,
+        "status": "failed"
+      },
+      "initial_outcome": "business_mismatch",
+      "reason": "business_mismatch",
+      "seconds": 1.01,
+      "variant": "product_bug"
+    },
+    {
+      "actual": {
+        "category": "product_defect",
+        "locator": null,
+        "status": "failed"
+      },
+      "artifact": "drift_product_bug/ui-result.json",
+      "expected": {
+        "category": "product_defect",
+        "locator": null,
+        "status": "failed"
+      },
+      "initial_outcome": "locator_missing",
+      "reason": "candidate_business_mismatch",
+      "seconds": 1.397,
+      "variant": "drift_product_bug"
+    },
+    {
+      "actual": {
+        "category": "environment_flake",
+        "locator": null,
+        "status": "passed"
+      },
+      "artifact": "transient/ui-result.json",
+      "expected": {
+        "category": "environment_flake",
+        "locator": null,
+        "status": "passed"
+      },
+      "initial_outcome": "transient_http",
+      "reason": "transient_response_cleared",
+      "seconds": 0.592,
+      "variant": "transient"
+    }
+  ],
+  "verified_repairs_per_missing_locator": 0.5
+}

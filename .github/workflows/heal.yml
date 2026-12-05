@@ -1,0 +1,50 @@
+name: Replay and propose locator repair
+on:
+  workflow_dispatch:
+    inputs:
+      variant:
+        description: Order page release to replay
+        type: choice
+        options: [renamed, relocated, restyled]
+        default: renamed
+      publish:
+        description: Open a draft pull request when replay verifies a repair
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: '3.12'
+      - run: uv sync --locked
+      - run: uv run --locked playwright install --with-deps chromium
+      - name: Replay release against main
+        env:
+          RELEASE_VARIANT: ${{ inputs.variant }}
+        run: |
+          uv run --locked testpilot ui "$RELEASE_VARIANT" --out .testpilot/replay \
+            --manifest examples/locators.json
+      - name: Publish verified locator proposal
+        if: inputs.publish
+        env:
+          GH_TOKEN: ${{ secrets.TESTPILOT_PR_TOKEN }}
+          DESTINATION_REPO: ${{ github.repository }}
+        run: |
+          uv run --locked testpilot publish .testpilot/replay/repair.json \
+            --repo "$DESTINATION_REPO" --base main
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: testpilot-repair-evidence
+          path: .testpilot/replay/

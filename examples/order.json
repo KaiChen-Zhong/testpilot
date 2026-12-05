@@ -1,0 +1,9 @@
+{
+  "title": "订单确认和取消",
+  "min_quantity": 1,
+  "max_quantity": 10,
+  "cancel_from": ["confirmed"],
+  "cancelled_is_idempotent": true,
+  "quantity_clause": "ORD-QTY",
+  "cancel_clause": "ORD-CANCEL"
+}

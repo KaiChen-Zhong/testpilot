@@ -1,0 +1,132 @@
+{
+  "candidates": [
+    {
+      "aria": "- button \"Cancel order\"",
+      "channels": {
+        "aria": 1.0,
+        "dom": 1.0,
+        "location": 1.0,
+        "name": 1.0,
+        "pixels": 1.0
+      },
+      "image": "candidate-0.png",
+      "name": "cancel order",
+      "neighbors": [],
+      "parent": "section",
+      "region": "order actions",
+      "score": 1.0,
+      "tag": "button",
+      "value": "order-cancel-v2",
+      "x": 204,
+      "y": 256.875
+    },
+    {
+      "aria": "- button \"Cancel editing\"",
+      "channels": {
+        "aria": 0.7917,
+        "dom": 0.36,
+        "location": 0.828,
+        "name": 0.6154,
+        "pixels": 0.7751
+      },
+      "image": "candidate-1.png",
+      "name": "cancel editing",
+      "neighbors": [],
+      "parent": "section",
+      "region": "order editor",
+      "score": 0.62636,
+      "tag": "button",
+      "value": "cancel-edit",
+      "x": 204,
+      "y": 342.875
+    }
+  ],
+  "category": "script_issue",
+  "evidence": [
+    {
+      "console": [],
+      "files": [
+        "initial/after.png",
+        "initial/aria.yml",
+        "initial/before.png",
+        "initial/candidate-0.png",
+        "initial/candidate-1.png",
+        "initial/dom.html"
+      ],
+      "id": "initial",
+      "locator": "cancel-order",
+      "outcome": "locator_missing",
+      "responses": [
+        {
+          "method": "GET",
+          "status": 200,
+          "url": "http://testpilot.local/orders/42"
+        }
+      ]
+    },
+    {
+      "api": {
+        "payload": {
+          "code": "cancelled",
+          "status": "cancelled"
+        },
+        "status": 200
+      },
+      "console": [
+        {
+          "text": "Cancellation result: cancelled",
+          "type": "info"
+        }
+      ],
+      "expected": {
+        "code": "cancelled",
+        "status": "cancelled"
+      },
+      "files": [
+        "verification/after.png",
+        "verification/aria.yml",
+        "verification/before.png",
+        "verification/dom.html"
+      ],
+      "id": "verification",
+      "locator": "order-cancel-v2",
+      "outcome": "passed",
+      "responses": [
+        {
+          "method": "GET",
+          "status": 200,
+          "url": "http://testpilot.local/orders/42"
+        },
+        {
+          "method": "POST",
+          "status": 200,
+          "url": "http://testpilot.local/api/orders/42/cancel"
+        }
+      ],
+      "server_state": "cancelled",
+      "ui_state": "cancelled"
+    }
+  ],
+  "model_observation": null,
+  "reason": "repair_verified",
+  "repair": {
+    "after": {
+      "cancel_order": {
+        "value": "order-cancel-v2"
+      }
+    },
+    "before": {
+      "cancel_order": {
+        "value": "cancel-order"
+      }
+    },
+    "path": "examples/locators.json",
+    "schema_version": 1,
+    "variant": "renamed"
+  },
+  "status": "healed",
+  "thresholds": {
+    "margin": 0.09,
+    "score": 0.72
+  }
+}

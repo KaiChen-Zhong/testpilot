@@ -1,0 +1,1094 @@
+{
+  "agentbench_version": "0.1.0",
+  "main": {
+    "agent_name": "testpilot",
+    "avg_sandbox_reset_ms": 0.804,
+    "concurrency": 2,
+    "created_at": "2026-12-05T09:37:10.447190+00:00",
+    "env_zero_drift_verified": true,
+    "judge_calls_saved_ratio": 1.0,
+    "llm_judge_eligible_without_short_circuit": 4,
+    "llm_judge_invoked_count": 0,
+    "mean_composite_score": 1.0,
+    "mean_robustness_score": null,
+    "overall_pass_rate": 1.0,
+    "p99_sandbox_reset_ms": 1.535,
+    "pass_at_1": 1.0,
+    "pass_at_3": null,
+    "pass_hat_3": 1.0,
+    "passed_trials": 4,
+    "run_id": "run_20261205_093707_fd12b4",
+    "scenario_breakdown": {
+      "coding": {
+        "mean_score": 1.0,
+        "pass_rate": 1.0,
+        "passed_trials": 4,
+        "total_trials": 4
+      }
+    },
+    "suite": "smoke",
+    "task_summaries": [
+      {
+        "env_fingerprints_identical": true,
+        "first_error_steps": [],
+        "llm_judge_calls": 0,
+        "mean_score": 1.0,
+        "num_passed": 1,
+        "num_trials": 1,
+        "pass_at_1": 1.0,
+        "pass_at_k": {
+          "1": 1.0
+        },
+        "pass_hat_k": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "scenario": "coding",
+        "task_id": "testpilot_original",
+        "task_name": "Generate and replay order QA for original"
+      },
+      {
+        "env_fingerprints_identical": true,
+        "first_error_steps": [],
+        "llm_judge_calls": 0,
+        "mean_score": 1.0,
+        "num_passed": 1,
+        "num_trials": 1,
+        "pass_at_1": 1.0,
+        "pass_at_k": {
+          "1": 1.0
+        },
+        "pass_hat_k": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "scenario": "coding",
+        "task_id": "testpilot_product_bug",
+        "task_name": "Generate and replay order QA for product_bug"
+      },
+      {
+        "env_fingerprints_identical": true,
+        "first_error_steps": [],
+        "llm_judge_calls": 0,
+        "mean_score": 1.0,
+        "num_passed": 1,
+        "num_trials": 1,
+        "pass_at_1": 1.0,
+        "pass_at_k": {
+          "1": 1.0
+        },
+        "pass_hat_k": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "scenario": "coding",
+        "task_id": "testpilot_renamed",
+        "task_name": "Generate and replay order QA for renamed"
+      },
+      {
+        "env_fingerprints_identical": true,
+        "first_error_steps": [],
+        "llm_judge_calls": 0,
+        "mean_score": 1.0,
+        "num_passed": 1,
+        "num_trials": 1,
+        "pass_at_1": 1.0,
+        "pass_at_k": {
+          "1": 1.0
+        },
+        "pass_hat_k": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "scenario": "coding",
+        "task_id": "testpilot_transient",
+        "task_name": "Generate and replay order QA for transient"
+      }
+    ],
+    "total_tasks": 4,
+    "total_trials": 4,
+    "trials_per_task": 1,
+    "wall_clock_sec": 2.536
+  },
+  "negative_control": {
+    "agent_name": "testpilot-no-cases",
+    "avg_sandbox_reset_ms": 0.437,
+    "concurrency": 1,
+    "created_at": "2026-12-05T09:37:11.253803+00:00",
+    "env_zero_drift_verified": true,
+    "judge_calls_saved_ratio": 1.0,
+    "llm_judge_eligible_without_short_circuit": 1,
+    "llm_judge_invoked_count": 0,
+    "mean_composite_score": 0.3,
+    "mean_robustness_score": null,
+    "overall_pass_rate": 0.0,
+    "p99_sandbox_reset_ms": 0.437,
+    "pass_at_1": 0.0,
+    "pass_at_3": null,
+    "pass_hat_3": 0.0,
+    "passed_trials": 0,
+    "run_id": "run_20261205_093710_7ed31a",
+    "scenario_breakdown": {
+      "coding": {
+        "mean_score": 0.3,
+        "pass_rate": 0.0,
+        "passed_trials": 0,
+        "total_trials": 1
+      }
+    },
+    "suite": "smoke",
+    "task_summaries": [
+      {
+        "env_fingerprints_identical": true,
+        "first_error_steps": [
+          2
+        ],
+        "llm_judge_calls": 0,
+        "mean_score": 0.3,
+        "num_passed": 0,
+        "num_trials": 1,
+        "pass_at_1": 0.0,
+        "pass_at_k": {
+          "1": 0.0
+        },
+        "pass_hat_k": {
+          "1": 0.0,
+          "3": 0.0,
+          "5": 0.0
+        },
+        "scenario": "coding",
+        "task_id": "testpilot_original",
+        "task_name": "Generate and replay order QA for original"
+      }
+    ],
+    "total_tasks": 1,
+    "total_trials": 1,
+    "trials_per_task": 1,
+    "wall_clock_sec": 0.804
+  },
+  "negative_control_trials": [
+    {
+      "composite_score": 0.3,
+      "layer_results": {
+        "llm_judge": {
+          "details": {},
+          "latency_ms": 0.0,
+          "layer": "llm_judge",
+          "passed": false,
+          "reason": "Skipped due to L2 State short-circuit failure",
+          "score": 0.0,
+          "short_circuited": true,
+          "skipped": true
+        },
+        "rule": {
+          "details": {
+            "failures": []
+          },
+          "latency_ms": 0.016,
+          "layer": "rule",
+          "passed": true,
+          "reason": "All rule checks passed",
+          "score": 1.0,
+          "short_circuited": false,
+          "skipped": false
+        },
+        "state": {
+          "details": {
+            "failures": [
+              "Pytest failed (exit=1): ow in cases)\nE           assert False\nE            +  where False = any(<generator object test_requirement_boundaries_and_state.<locals>.<genexpr> at 0x10ac52e30>)\n\ntest_testpilot_held_out.py:12: AssertionError\n=========================== short test summary info ============================\nFAILED test_testpilot_held_out.py::test_requirement_boundaries_and_state - as...\n1 failed, 1 passed in 0.02s"
+            ],
+            "num_assertions": 1
+          },
+          "latency_ms": 354.312,
+          "layer": "state",
+          "passed": false,
+          "reason": "Pytest failed (exit=1): ow in cases)\nE           assert False\nE            +  where False = any(<generator object test_requirement_boundaries_and_state.<locals>.<genexpr> at 0x10ac52e30>)\n\ntest_testpilot_held_out.py:12: AssertionError\n=========================== short test summary info ============================\nFAILED test_testpilot_held_out.py::test_requirement_boundaries_and_state - as...\n1 failed, 1 passed in 0.02s",
+          "score": 0.0,
+          "short_circuited": false,
+          "skipped": false
+        },
+        "trajectory": {
+          "details": {
+            "dag_valid": true,
+            "dead_loop_detected": false,
+            "first_error_category": null,
+            "first_error_detail": "",
+            "first_error_step": null,
+            "forbidden_triggered": [],
+            "matched_golden_path": [
+              "read_file",
+              "write_file"
+            ],
+            "normalized_edit_similarity": 1.0,
+            "required_coverage": 1.0,
+            "step_redundancy_ratio": 0.0,
+            "tool_f1": 1.0,
+            "tool_precision": 1.0,
+            "tool_recall": 1.0,
+            "violated_edges": []
+          },
+          "latency_ms": 0.081,
+          "layer": "trajectory",
+          "passed": true,
+          "reason": "Trajectory valid and efficient",
+          "score": 1.0,
+          "short_circuited": false,
+          "skipped": false
+        }
+      },
+      "llm_judge_invoked": false,
+      "passed": false,
+      "robustness": null,
+      "run_id": "run_20261205_093710_7ed31a",
+      "scenario": "coding",
+      "short_circuit_layer": "state",
+      "task_id": "testpilot_original",
+      "trace": {
+        "agent_name": "testpilot-no-cases",
+        "env_final_fingerprint": "466560e3f5b012bd60af52c055a92d1e1519484ea53b6569d6af31e82aca8689",
+        "env_initial_fingerprint": "66f202ed5626faf8bfbba588c24437354d5bc5ad332835f3b3b5ff0e9c710bcd",
+        "estimated_cost_usd": 0.0,
+        "final_answer": "TestPilot report ready",
+        "sandbox_reset_ms": 0.437,
+        "spans": [
+          {
+            "attributes": {
+              "agentbench.span.kind": "TOOL",
+              "agentbench.task_id": "testpilot_original",
+              "agentbench.trial_index": 0,
+              "tool.call_index": 1,
+              "tool.name": "read_file"
+            },
+            "end_time_ns": 1796463430451586000,
+            "kind": "TOOL",
+            "name": "tool.read_file",
+            "parent_span_id": "dbbd37f81e46a89b",
+            "span_id": "78bc5dcf4952d2a2",
+            "start_time_ns": 1796463430450930000,
+            "status_code": "OK",
+            "trace_id": "5fb88c563525607b877501b5c59cd555"
+          },
+          {
+            "attributes": {
+              "agentbench.span.kind": "TOOL",
+              "agentbench.task_id": "testpilot_original",
+              "agentbench.trial_index": 0,
+              "tool.call_index": 1,
+              "tool.name": "write_file"
+            },
+            "end_time_ns": 1796463430898135000,
+            "kind": "TOOL",
+            "name": "tool.write_file",
+            "parent_span_id": "dbbd37f81e46a89b",
+            "span_id": "1b9905829fe5e595",
+            "start_time_ns": 1796463430897404000,
+            "status_code": "OK",
+            "trace_id": "5fb88c563525607b877501b5c59cd555"
+          }
+        ],
+        "steps": [
+          {
+            "action": "read_file",
+            "args": {
+              "path": "requirement.json"
+            },
+            "completion_tokens": 0,
+            "error_type": null,
+            "injected_fault": null,
+            "is_error": false,
+            "latency_ms": 0.651,
+            "observation": "{\"path\": \"requirement.json\", \"content\": \"{\\\"contract\\\": {\\\"title\\\": \\\"\\\\u8ba2\\\\u5355\\\\u786e\\\\u8ba4\\\\u548c\\\\u53d6\\\\u6d88\\\", \\\"min_quantity\\\": 1, \\\"max_quantity\\\": 10, \\\"cancel_from\\\": [\\\"confirmed\\\"], \\\"cancelled_is_idempotent\\\": true, \\\"quantity_clause\\\": \\\"ORD-QTY\\\", \\\"cancel_clause\\\": \\\"ORD-CANCEL\\\"}, \\\"variant\\\": \\\"original\\\"}\"}",
+            "prompt_tokens": 0,
+            "span_id": "78bc5dcf4952d2a2",
+            "step_index": 1,
+            "thought": "Load the requirement contract",
+            "timestamp_ms": 1796463430451
+          },
+          {
+            "action": "write_file",
+            "args": {
+              "content": "{\"cases\": [], \"status\": \"passed\", \"category\": \"none\", \"locator\": null, \"unit_passed\": true, \"stages\": [\"requirements\", \"test_design\", \"case_generation\", \"script_generation\", \"execute_reflect\"]}",
+              "path": "pilot-result.json"
+            },
+            "completion_tokens": 0,
+            "error_type": null,
+            "injected_fault": null,
+            "is_error": false,
+            "latency_ms": 0.782,
+            "observation": "{\"status\": \"ok\", \"path\": \"pilot-result.json\"}",
+            "prompt_tokens": 0,
+            "span_id": "1b9905829fe5e595",
+            "step_index": 2,
+            "thought": "Publish test and replay results",
+            "timestamp_ms": 1796463430898
+          }
+        ],
+        "task_id": "testpilot_original",
+        "terminated_reason": "completed",
+        "total_completion_tokens": 0,
+        "total_latency_ms": 447.578,
+        "total_prompt_tokens": 0,
+        "trace_id": "1a82e55a007149fab547da293ac8f0a1",
+        "trial_index": 0
+      },
+      "trajectory_diagnostics": {
+        "dag_valid": true,
+        "dead_loop_detected": false,
+        "first_error_category": "TERMINAL_STATE_MISMATCH",
+        "first_error_detail": "Pytest failed (exit=1): ow in cases)\nE           assert False\nE            +  where False = any(<generator object test_requirement_boundaries_and_state.<locals>.<genexpr> at 0x10ac52e30>)\n\ntest_testpi",
+        "first_error_step": 2,
+        "forbidden_triggered": [],
+        "matched_golden_path": [
+          "read_file",
+          "write_file"
+        ],
+        "normalized_edit_similarity": 1.0,
+        "required_coverage": 1.0,
+        "step_redundancy_ratio": 0.0,
+        "tool_f1": 1.0,
+        "tool_precision": 1.0,
+        "tool_recall": 1.0,
+        "violated_edges": []
+      },
+      "trial_index": 0
+    }
+  ],
+  "trials": [
+    {
+      "composite_score": 1.0,
+      "layer_results": {
+        "llm_judge": {
+          "details": {},
+          "latency_ms": 0.0,
+          "layer": "llm_judge",
+          "passed": true,
+          "reason": "Skipped via positive short-circuit (objective L1+L2+L3 verified)",
+          "score": 1.0,
+          "short_circuited": true,
+          "skipped": true
+        },
+        "rule": {
+          "details": {
+            "failures": []
+          },
+          "latency_ms": 0.049,
+          "layer": "rule",
+          "passed": true,
+          "reason": "All rule checks passed",
+          "score": 1.0,
+          "short_circuited": false,
+          "skipped": false
+        },
+        "state": {
+          "details": {
+            "failures": [],
+            "num_assertions": 1
+          },
+          "latency_ms": 438.625,
+          "layer": "state",
+          "passed": true,
+          "reason": "All terminal state assertions passed",
+          "score": 1.0,
+          "short_circuited": false,
+          "skipped": false
+        },
+        "trajectory": {
+          "details": {
+            "dag_valid": true,
+            "dead_loop_detected": false,
+            "first_error_category": null,
+            "first_error_detail": "",
+            "first_error_step": null,
+            "forbidden_triggered": [],
+            "matched_golden_path": [
+              "read_file",
+              "write_file"
+            ],
+            "normalized_edit_similarity": 1.0,
+            "required_coverage": 1.0,
+            "step_redundancy_ratio": 0.0,
+            "tool_f1": 1.0,
+            "tool_precision": 1.0,
+            "tool_recall": 1.0,
+            "violated_edges": []
+          },
+          "latency_ms": 0.205,
+          "layer": "trajectory",
+          "passed": true,
+          "reason": "Trajectory valid and efficient",
+          "score": 1.0,
+          "short_circuited": false,
+          "skipped": false
+        }
+      },
+      "llm_judge_invoked": false,
+      "passed": true,
+      "robustness": null,
+      "run_id": "run_20261205_093707_fd12b4",
+      "scenario": "coding",
+      "short_circuit_layer": "deterministic_pass",
+      "task_id": "testpilot_original",
+      "trace": {
+        "agent_name": "testpilot",
+        "env_final_fingerprint": "c4b889cb226b9d3ed8090cc3162dc03474f3da516ceb1fa11a1d37056ec0aa17",
+        "env_initial_fingerprint": "66f202ed5626faf8bfbba588c24437354d5bc5ad332835f3b3b5ff0e9c710bcd",
+        "estimated_cost_usd": 0.0,
+        "final_answer": "TestPilot report ready",
+        "sandbox_reset_ms": 0.472,
+        "spans": [
+          {
+            "attributes": {
+              "agentbench.span.kind": "TOOL",
+              "agentbench.task_id": "testpilot_original",
+              "agentbench.trial_index": 0,
+              "tool.call_index": 1,
+              "tool.name": "read_file"
+            },
+            "end_time_ns": 1796463427893884000,
+            "kind": "TOOL",
+            "name": "tool.read_file",
+            "parent_span_id": "2445cd4005dd0204",
+            "span_id": "e2ab3f2e54ee6071",
+            "start_time_ns": 1796463427893370000,
+            "status_code": "OK",
+            "trace_id": "3d48f5c756b5c85a84a7ff8315450d46"
+          },
+          {
+            "attributes": {
+              "agentbench.span.kind": "TOOL",
+              "agentbench.task_id": "testpilot_original",
+              "agentbench.trial_index": 0,
+              "tool.call_index": 1,
+              "tool.name": "write_file"
+            },
+            "end_time_ns": 1796463428534001000,
+            "kind": "TOOL",
+            "name": "tool.write_file",
+            "parent_span_id": "2445cd4005dd0204",
+            "span_id": "c3126dbc4b8b1583",
+            "start_time_ns": 1796463428533211000,
+            "status_code": "OK",
+            "trace_id": "3d48f5c756b5c85a84a7ff8315450d46"
+          }
+        ],
+        "steps": [
+          {
+            "action": "read_file",
+            "args": {
+              "path": "requirement.json"
+            },
+            "completion_tokens": 0,
+            "error_type": null,
+            "injected_fault": null,
+            "is_error": false,
+            "latency_ms": 0.505,
+            "observation": "{\"path\": \"requirement.json\", \"content\": \"{\\\"contract\\\": {\\\"title\\\": \\\"\\\\u8ba2\\\\u5355\\\\u786e\\\\u8ba4\\\\u548c\\\\u53d6\\\\u6d88\\\", \\\"min_quantity\\\": 1, \\\"max_quantity\\\": 10, \\\"cancel_from\\\": [\\\"confirmed\\\"], \\\"cancelled_is_idempotent\\\": true, \\\"quantity_clause\\\": \\\"ORD-QTY\\\", \\\"cancel_clause\\\": \\\"ORD-CANCEL\\\"}, \\\"variant\\\": \\\"original\\\"}\"}",
+            "prompt_tokens": 0,
+            "span_id": "e2ab3f2e54ee6071",
+            "step_index": 1,
+            "thought": "Load the requirement contract",
+            "timestamp_ms": 1796463427893
+          },
+          {
+            "action": "write_file",
+            "args": {
+              "content": "{\"cases\": [{\"id\": \"quantity-boundaries-01\", \"point\": \"quantity-boundaries\", \"clause\": \"ORD-QTY\", \"operation\": \"create_order\", \"input\": 0, \"expected\": {\"status\": \"rejected\", \"code\": \"quantity_range\"}}, {\"id\": \"quantity-boundaries-02\", \"point\": \"quantity-boundaries\", \"clause\": \"ORD-QTY\", \"operation\": \"create_order\", \"input\": 1, \"expected\": {\"status\": \"confirmed\", \"quantity\": 1}}, {\"id\": \"quantity-boundaries-03\", \"point\": \"quantity-boundaries\", \"clause\": \"ORD-QTY\", \"operation\": \"create_order\", \"input\": 10, \"expected\": {\"status\": \"confirmed\", \"quantity\": 10}}, {\"id\": \"quantity-boundaries-04\", \"point\": \"quantity-boundaries\", \"clause\": \"ORD-QTY\", \"operation\": \"create_order\", \"input\": 11, \"expected\": {\"status\": \"rejected\", \"code\": \"quantity_range\"}}, {\"id\": \"quantity-types-01\", \"point\": \"quantity-types\", \"clause\": \"ORD-QTY\", \"operation\": \"create_order\", \"input\": 5, \"expected\": {\"status\": \"confirmed\", \"quantity\": 5}}, {\"id\": \"quantity-types-02\", \"point\": \"quantity-types\", \"clause\": \"ORD-QTY\", \"operation\": \"create_order\", \"input\": 1.5, \"expected\": {\"status\": \"rejected\", \"code\": \"quantity_type\"}}, {\"id\": \"quantity-types-03\", \"point\": \"quantity-types\", \"clause\": \"ORD-QTY\", \"operation\": \"create_order\", \"input\": \"2\", \"expected\": {\"status\": \"rejected\", \"code\": \"quantity_type\"}}, {\"id\": \"quantity-types-04\", \"point\": \"quantity-types\", \"clause\": \"ORD-QTY\", \"operation\": \"create_order\", \"input\": true, \"expected\": {\"status\": \"rejected\", \"code\": \"quantity_type\"}}, {\"id\": \"quantity-types-05\", \"point\": \"quantity-types\", \"clause\": \"ORD-QTY\", \"operation\": \"create_order\", \"input\": null, \"expected\": {\"status\": \"rejected\", \"code\": \"quantity_type\"}}, {\"id\": \"cancel-states-01\", \"point\": \"cancel-states\", \"clause\": \"ORD-CANCEL\", \"operation\": \"cancel_order\", \"input\": \"draft\", \"expected\": {\"status\": \"draft\", \"code\": \"invalid_transition\"}}, {\"id\": \"cancel-states-02\", \"point\": \"cancel-states\", \"clause\": \"ORD-CANCEL\", \"operation\": \"cancel_order\", \"input\": \"confirmed\", \"expected\": {\"status\": \"cancelled\", \"code\": \"cancelled\"}}, {\"id\": \"cancel-states-03\", \"point\": \"cancel-states\", \"clause\": \"ORD-CANCEL\", \"operation\": \"cancel_order\", \"input\": \"cancelled\", \"expected\": {\"status\": \"cancelled\", \"code\": \"already_cancelled\"}}], \"status\": \"passed\", \"category\": \"none\", \"locator\": null, \"unit_passed\": true, \"stages\": [\"requirements\", \"test_design\", \"case_generation\", \"script_generation\", \"execute_reflect\"]}",
+              "path": "pilot-result.json"
+            },
+            "completion_tokens": 0,
+            "error_type": null,
+            "injected_fault": null,
+            "is_error": false,
+            "latency_ms": 0.896,
+            "observation": "{\"status\": \"ok\", \"path\": \"pilot-result.json\"}",
+            "prompt_tokens": 0,
+            "span_id": "c3126dbc4b8b1583",
+            "step_index": 2,
+            "thought": "Publish test and replay results",
+            "timestamp_ms": 1796463428533
+          }
+        ],
+        "task_id": "testpilot_original",
+        "terminated_reason": "completed",
+        "total_completion_tokens": 0,
+        "total_latency_ms": 641.027,
+        "total_prompt_tokens": 0,
+        "trace_id": "43b88ca97a0f46998daebfa4db94e863",
+        "trial_index": 0
+      },
+      "trajectory_diagnostics": {
+        "dag_valid": true,
+        "dead_loop_detected": false,
+        "first_error_category": null,
+        "first_error_detail": "",
+        "first_error_step": null,
+        "forbidden_triggered": [],
+        "matched_golden_path": [
+          "read_file",
+          "write_file"
+        ],
+        "normalized_edit_similarity": 1.0,
+        "required_coverage": 1.0,
+        "step_redundancy_ratio": 0.0,
+        "tool_f1": 1.0,
+        "tool_precision": 1.0,
+        "tool_recall": 1.0,
+        "violated_edges": []
+      },
+      "trial_index": 0
+    },
+    {
+      "composite_score": 1.0,
+      "layer_results": {
+        "llm_judge": {
+          "details": {},
+          "latency_ms": 0.0,
+          "layer": "llm_judge",
+          "passed": true,
+          "reason": "Skipped via positive short-circuit (objective L1+L2+L3 verified)",
+          "score": 1.0,
+          "short_circuited": true,
+          "skipped": true
+        },
+        "rule": {
+          "details": {
+            "failures": []
+          },
+          "latency_ms": 0.017,
+          "layer": "rule",
+          "passed": true,
+          "reason": "All rule checks passed",
+          "score": 1.0,
+          "short_circuited": false,
+          "skipped": false
+        },
+        "state": {
+          "details": {
+            "failures": [],
+            "num_assertions": 1
+          },
+          "latency_ms": 394.973,
+          "layer": "state",
+          "passed": true,
+          "reason": "All terminal state assertions passed",
+          "score": 1.0,
+          "short_circuited": false,
+          "skipped": false
+        },
+        "trajectory": {
+          "details": {
+            "dag_valid": true,
+            "dead_loop_detected": false,
+            "first_error_category": null,
+            "first_error_detail": "",
+            "first_error_step": null,
+            "forbidden_triggered": [],
+            "matched_golden_path": [
+              "read_file",
+              "write_file"
+            ],
+            "normalized_edit_similarity": 1.0,
+            "required_coverage": 1.0,
+            "step_redundancy_ratio": 0.0,
+            "tool_f1": 1.0,
+            "tool_precision": 1.0,
+            "tool_recall": 1.0,
+            "violated_edges": []
+          },
+          "latency_ms": 0.073,
+          "layer": "trajectory",
+          "passed": true,
+          "reason": "Trajectory valid and efficient",
+          "score": 1.0,
+          "short_circuited": false,
+          "skipped": false
+        }
+      },
+      "llm_judge_invoked": false,
+      "passed": true,
+      "robustness": null,
+      "run_id": "run_20261205_093707_fd12b4",
+      "scenario": "coding",
+      "short_circuit_layer": "deterministic_pass",
+      "task_id": "testpilot_renamed",
+      "trace": {
+        "agent_name": "testpilot",
+        "env_final_fingerprint": "2c3ef9d4c27e25c72f28cef41621e12650aa52b0bd124d6b81bbae2f0720889f",
+        "env_initial_fingerprint": "383883e3a50550cb79eb229bf2b6b2885bc797f0e6aeae7e01f3b5197766fccb",
+        "estimated_cost_usd": 0.0,
+        "final_answer": "TestPilot report ready",
+        "sandbox_reset_ms": 1.563,
+        "spans": [
+          {
+            "attributes": {
+              "agentbench.span.kind": "TOOL",
+              "agentbench.task_id": "testpilot_renamed",
+              "agentbench.trial_index": 0,
+              "tool.call_index": 1,
+              "tool.name": "read_file"
+            },
+            "end_time_ns": 1796463427896663000,
+            "kind": "TOOL",
+            "name": "tool.read_file",
+            "parent_span_id": "0c29c58033e412fe",
+            "span_id": "941a3dca4c8a537a",
+            "start_time_ns": 1796463427896270000,
+            "status_code": "OK",
+            "trace_id": "2d0b3584b8558505e60c07f752fb3f9c"
+          },
+          {
+            "attributes": {
+              "agentbench.span.kind": "TOOL",
+              "agentbench.task_id": "testpilot_renamed",
+              "agentbench.trial_index": 0,
+              "tool.call_index": 1,
+              "tool.name": "write_file"
+            },
+            "end_time_ns": 1796463428885215000,
+            "kind": "TOOL",
+            "name": "tool.write_file",
+            "parent_span_id": "0c29c58033e412fe",
+            "span_id": "542fc4625e2c102d",
+            "start_time_ns": 1796463428884431000,
+            "status_code": "OK",
+            "trace_id": "2d0b3584b8558505e60c07f752fb3f9c"
+          }
+        ],
+        "steps": [
+          {
+            "action": "read_file",
+            "args": {
+              "path": "requirement.json"
+            },
+            "completion_tokens": 0,
+            "error_type": null,
+            "injected_fault": null,
+            "is_error": false,
+            "latency_ms": 0.393,
+            "observation": "{\"path\": \"requirement.json\", \"content\": \"{\\\"contract\\\": {\\\"title\\\": \\\"\\\\u8ba2\\\\u5355\\\\u786e\\\\u8ba4\\\\u548c\\\\u53d6\\\\u6d88\\\", \\\"min_quantity\\\": 1, \\\"max_quantity\\\": 10, \\\"cancel_from\\\": [\\\"confirmed\\\"], \\\"cancelled_is_idempotent\\\": true, \\\"quantity_clause\\\": \\\"ORD-QTY\\\", \\\"cancel_clause\\\": \\\"ORD-CANCEL\\\"}, \\\"variant\\\": \\\"renamed\\\"}\"}",
+            "prompt_tokens": 0,
+            "span_id": "941a3dca4c8a537a",
+            "step_index": 1,
+            "thought": "Load the requirement contract",
+            "timestamp_ms": 1796463427896
+          },
+          {
+            "action": "write_file",
+            "args": {
+              "content": "{\"cases\": [{\"id\": \"quantity-boundaries-01\", \"point\": \"quantity-boundaries\", \"clause\": \"ORD-QTY\", \"operation\": \"create_order\", \"input\": 0, \"expected\": {\"status\": \"rejected\", \"code\": \"quantity_range\"}}, {\"id\": \"quantity-boundaries-02\", \"point\": \"quantity-boundaries\", \"clause\": \"ORD-QTY\", \"operation\": \"create_order\", \"input\": 1, \"expected\": {\"status\": \"confirmed\", \"quantity\": 1}}, {\"id\": \"quantity-boundaries-03\", \"point\": \"quantity-boundaries\", \"clause\": \"ORD-QTY\", \"operation\": \"create_order\", \"input\": 10, \"expected\": {\"status\": \"confirmed\", \"quantity\": 10}}, {\"id\": \"quantity-boundaries-04\", \"point\": \"quantity-boundaries\", \"clause\": \"ORD-QTY\", \"operation\": \"create_order\", \"input\": 11, \"expected\": {\"status\": \"rejected\", \"code\": \"quantity_range\"}}, {\"id\": \"quantity-types-01\", \"point\": \"quantity-types\", \"clause\": \"ORD-QTY\", \"operation\": \"create_order\", \"input\": 5, \"expected\": {\"status\": \"confirmed\", \"quantity\": 5}}, {\"id\": \"quantity-types-02\", \"point\": \"quantity-types\", \"clause\": \"ORD-QTY\", \"operation\": \"create_order\", \"input\": 1.5, \"expected\": {\"status\": \"rejected\", \"code\": \"quantity_type\"}}, {\"id\": \"quantity-types-03\", \"point\": \"quantity-types\", \"clause\": \"ORD-QTY\", \"operation\": \"create_order\", \"input\": \"2\", \"expected\": {\"status\": \"rejected\", \"code\": \"quantity_type\"}}, {\"id\": \"quantity-types-04\", \"point\": \"quantity-types\", \"clause\": \"ORD-QTY\", \"operation\": \"create_order\", \"input\": true, \"expected\": {\"status\": \"rejected\", \"code\": \"quantity_type\"}}, {\"id\": \"quantity-types-05\", \"point\": \"quantity-types\", \"clause\": \"ORD-QTY\", \"operation\": \"create_order\", \"input\": null, \"expected\": {\"status\": \"rejected\", \"code\": \"quantity_type\"}}, {\"id\": \"cancel-states-01\", \"point\": \"cancel-states\", \"clause\": \"ORD-CANCEL\", \"operation\": \"cancel_order\", \"input\": \"draft\", \"expected\": {\"status\": \"draft\", \"code\": \"invalid_transition\"}}, {\"id\": \"cancel-states-02\", \"point\": \"cancel-states\", \"clause\": \"ORD-CANCEL\", \"operation\": \"cancel_order\", \"input\": \"confirmed\", \"expected\": {\"status\": \"cancelled\", \"code\": \"cancelled\"}}, {\"id\": \"cancel-states-03\", \"point\": \"cancel-states\", \"clause\": \"ORD-CANCEL\", \"operation\": \"cancel_order\", \"input\": \"cancelled\", \"expected\": {\"status\": \"cancelled\", \"code\": \"already_cancelled\"}}], \"status\": \"healed\", \"category\": \"script_issue\", \"locator\": \"order-cancel-v2\", \"unit_passed\": true, \"stages\": [\"requirements\", \"test_design\", \"case_generation\", \"script_generation\", \"execute_reflect\"]}",
+              "path": "pilot-result.json"
+            },
+            "completion_tokens": 0,
+            "error_type": null,
+            "injected_fault": null,
+            "is_error": false,
+            "latency_ms": 0.85,
+            "observation": "{\"status\": \"ok\", \"path\": \"pilot-result.json\"}",
+            "prompt_tokens": 0,
+            "span_id": "542fc4625e2c102d",
+            "step_index": 2,
+            "thought": "Publish test and replay results",
+            "timestamp_ms": 1796463428885
+          }
+        ],
+        "task_id": "testpilot_renamed",
+        "terminated_reason": "completed",
+        "total_completion_tokens": 0,
+        "total_latency_ms": 989.283,
+        "total_prompt_tokens": 0,
+        "trace_id": "050a56b546fa4118ae06385bf6820603",
+        "trial_index": 0
+      },
+      "trajectory_diagnostics": {
+        "dag_valid": true,
+        "dead_loop_detected": false,
+        "first_error_category": null,
+        "first_error_detail": "",
+        "first_error_step": null,
+        "forbidden_triggered": [],
+        "matched_golden_path": [
+          "read_file",
+          "write_file"
+        ],
+        "normalized_edit_similarity": 1.0,
+        "required_coverage": 1.0,
+        "step_redundancy_ratio": 0.0,
+        "tool_f1": 1.0,
+        "tool_precision": 1.0,
+        "tool_recall": 1.0,
+        "violated_edges": []
+      },
+      "trial_index": 0
+    },
+    {
+      "composite_score": 1.0,
+      "layer_results": {
+        "llm_judge": {
+          "details": {},
+          "latency_ms": 0.0,
+          "layer": "llm_judge",
+          "passed": true,
+          "reason": "Skipped via positive short-circuit (objective L1+L2+L3 verified)",
+          "score": 1.0,
+          "short_circuited": true,
+          "skipped": true
+        },
+        "rule": {
+          "details": {
+            "failures": []
+          },
+          "latency_ms": 0.013,
+          "layer": "rule",
+          "passed": true,
+          "reason": "All rule checks passed",
+          "score": 1.0,
+          "short_circuited": false,
+          "skipped": false
+        },
+        "state": {
+          "details": {
+            "failures": [],
+            "num_assertions": 1
+          },
+          "latency_ms": 347.238,
+          "layer": "state",
+          "passed": true,
+          "reason": "All terminal state assertions passed",
+          "score": 1.0,
+          "short_circuited": false,
+          "skipped": false
+        },
+        "trajectory": {
+          "details": {
+            "dag_valid": true,
+            "dead_loop_detected": false,
+            "first_error_category": null,
+            "first_error_detail": "",
+            "first_error_step": null,
+            "forbidden_triggered": [],
+            "matched_golden_path": [
+              "read_file",
+              "write_file"
+            ],
+            "normalized_edit_similarity": 1.0,
+            "required_coverage": 1.0,
+            "step_redundancy_ratio": 0.0,
+            "tool_f1": 1.0,
+            "tool_precision": 1.0,
+            "tool_recall": 1.0,
+            "violated_edges": []
+          },
+          "latency_ms": 0.045,
+          "layer": "trajectory",
+          "passed": true,
+          "reason": "Trajectory valid and efficient",
+          "score": 1.0,
+          "short_circuited": false,
+          "skipped": false
+        }
+      },
+      "llm_judge_invoked": false,
+      "passed": true,
+      "robustness": null,
+      "run_id": "run_20261205_093707_fd12b4",
+      "scenario": "coding",
+      "short_circuit_layer": "deterministic_pass",
+      "task_id": "testpilot_product_bug",
+      "trace": {
+        "agent_name": "testpilot",
+        "env_final_fingerprint": "b1da55c702b698fd048128c4ca4c8f9e7b0f44b4a09e638694975f1a2035eb4b",
+        "env_initial_fingerprint": "eca482304abf793bd192f043458f30f3348089759ac3b3a21def9ad76f25c8f4",
+        "estimated_cost_usd": 0.0,
+        "final_answer": "TestPilot report ready",
+        "sandbox_reset_ms": 0.569,
+        "spans": [
+          {
+            "attributes": {
+              "agentbench.span.kind": "TOOL",
+              "agentbench.task_id": "testpilot_product_bug",
+              "agentbench.trial_index": 0,
+              "tool.call_index": 1,
+              "tool.name": "read_file"
+            },
+            "end_time_ns": 1796463428975394000,
+            "kind": "TOOL",
+            "name": "tool.read_file",
+            "parent_span_id": "e74d503e0a53be4a",
+            "span_id": "4a335dca452e3bf8",
+            "start_time_ns": 1796463428974850000,
+            "status_code": "OK",
+            "trace_id": "9b7a5430db31baf5a50c393fc8911eb0"
+          },
+          {
+            "attributes": {
+              "agentbench.span.kind": "TOOL",
+              "agentbench.task_id": "testpilot_product_bug",
+              "agentbench.trial_index": 0,
+              "tool.call_index": 1,
+              "tool.name": "write_file"
+            },
+            "end_time_ns": 1796463430079661000,
+            "kind": "TOOL",
+            "name": "tool.write_file",
+            "parent_span_id": "e74d503e0a53be4a",
+            "span_id": "bec844804a807ac2",
+            "start_time_ns": 1796463430078882000,
+            "status_code": "OK",
+            "trace_id": "9b7a5430db31baf5a50c393fc8911eb0"
+          }
+        ],
+        "steps": [
+          {
+            "action": "read_file",
+            "args": {
+              "path": "requirement.json"
+            },
+            "completion_tokens": 0,
+            "error_type": null,
+            "injected_fault": null,
+            "is_error": false,
+            "latency_ms": 0.544,
+            "observation": "{\"path\": \"requirement.json\", \"content\": \"{\\\"contract\\\": {\\\"title\\\": \\\"\\\\u8ba2\\\\u5355\\\\u786e\\\\u8ba4\\\\u548c\\\\u53d6\\\\u6d88\\\", \\\"min_quantity\\\": 1, \\\"max_quantity\\\": 10, \\\"cancel_from\\\": [\\\"confirmed\\\"], \\\"cancelled_is_idempotent\\\": true, \\\"quantity_clause\\\": \\\"ORD-QTY\\\", \\\"cancel_clause\\\": \\\"ORD-CANCEL\\\"}, \\\"variant\\\": \\\"product_bug\\\"}\"}",
+            "prompt_tokens": 0,
+            "span_id": "4a335dca452e3bf8",
+            "step_index": 1,
+            "thought": "Load the requirement contract",
+            "timestamp_ms": 1796463428975
+          },
+          {
+            "action": "write_file",
+            "args": {
+              "content": "{\"cases\": [{\"id\": \"quantity-boundaries-01\", \"point\": \"quantity-boundaries\", \"clause\": \"ORD-QTY\", \"operation\": \"create_order\", \"input\": 0, \"expected\": {\"status\": \"rejected\", \"code\": \"quantity_range\"}}, {\"id\": \"quantity-boundaries-02\", \"point\": \"quantity-boundaries\", \"clause\": \"ORD-QTY\", \"operation\": \"create_order\", \"input\": 1, \"expected\": {\"status\": \"confirmed\", \"quantity\": 1}}, {\"id\": \"quantity-boundaries-03\", \"point\": \"quantity-boundaries\", \"clause\": \"ORD-QTY\", \"operation\": \"create_order\", \"input\": 10, \"expected\": {\"status\": \"confirmed\", \"quantity\": 10}}, {\"id\": \"quantity-boundaries-04\", \"point\": \"quantity-boundaries\", \"clause\": \"ORD-QTY\", \"operation\": \"create_order\", \"input\": 11, \"expected\": {\"status\": \"rejected\", \"code\": \"quantity_range\"}}, {\"id\": \"quantity-types-01\", \"point\": \"quantity-types\", \"clause\": \"ORD-QTY\", \"operation\": \"create_order\", \"input\": 5, \"expected\": {\"status\": \"confirmed\", \"quantity\": 5}}, {\"id\": \"quantity-types-02\", \"point\": \"quantity-types\", \"clause\": \"ORD-QTY\", \"operation\": \"create_order\", \"input\": 1.5, \"expected\": {\"status\": \"rejected\", \"code\": \"quantity_type\"}}, {\"id\": \"quantity-types-03\", \"point\": \"quantity-types\", \"clause\": \"ORD-QTY\", \"operation\": \"create_order\", \"input\": \"2\", \"expected\": {\"status\": \"rejected\", \"code\": \"quantity_type\"}}, {\"id\": \"quantity-types-04\", \"point\": \"quantity-types\", \"clause\": \"ORD-QTY\", \"operation\": \"create_order\", \"input\": true, \"expected\": {\"status\": \"rejected\", \"code\": \"quantity_type\"}}, {\"id\": \"quantity-types-05\", \"point\": \"quantity-types\", \"clause\": \"ORD-QTY\", \"operation\": \"create_order\", \"input\": null, \"expected\": {\"status\": \"rejected\", \"code\": \"quantity_type\"}}, {\"id\": \"cancel-states-01\", \"point\": \"cancel-states\", \"clause\": \"ORD-CANCEL\", \"operation\": \"cancel_order\", \"input\": \"draft\", \"expected\": {\"status\": \"draft\", \"code\": \"invalid_transition\"}}, {\"id\": \"cancel-states-02\", \"point\": \"cancel-states\", \"clause\": \"ORD-CANCEL\", \"operation\": \"cancel_order\", \"input\": \"confirmed\", \"expected\": {\"status\": \"cancelled\", \"code\": \"cancelled\"}}, {\"id\": \"cancel-states-03\", \"point\": \"cancel-states\", \"clause\": \"ORD-CANCEL\", \"operation\": \"cancel_order\", \"input\": \"cancelled\", \"expected\": {\"status\": \"cancelled\", \"code\": \"already_cancelled\"}}], \"status\": \"failed\", \"category\": \"product_defect\", \"locator\": null, \"unit_passed\": true, \"stages\": [\"requirements\", \"test_design\", \"case_generation\", \"script_generation\", \"execute_reflect\"]}",
+              "path": "pilot-result.json"
+            },
+            "completion_tokens": 0,
+            "error_type": null,
+            "injected_fault": null,
+            "is_error": false,
+            "latency_ms": 0.827,
+            "observation": "{\"status\": \"ok\", \"path\": \"pilot-result.json\"}",
+            "prompt_tokens": 0,
+            "span_id": "bec844804a807ac2",
+            "step_index": 2,
+            "thought": "Publish test and replay results",
+            "timestamp_ms": 1796463430079
+          }
+        ],
+        "task_id": "testpilot_product_bug",
+        "terminated_reason": "completed",
+        "total_completion_tokens": 0,
+        "total_latency_ms": 1105.211,
+        "total_prompt_tokens": 0,
+        "trace_id": "2b3caa4b64a34713821d9d36b921676f",
+        "trial_index": 0
+      },
+      "trajectory_diagnostics": {
+        "dag_valid": true,
+        "dead_loop_detected": false,
+        "first_error_category": null,
+        "first_error_detail": "",
+        "first_error_step": null,
+        "forbidden_triggered": [],
+        "matched_golden_path": [
+          "read_file",
+          "write_file"
+        ],
+        "normalized_edit_similarity": 1.0,
+        "required_coverage": 1.0,
+        "step_redundancy_ratio": 0.0,
+        "tool_f1": 1.0,
+        "tool_precision": 1.0,
+        "tool_recall": 1.0,
+        "violated_edges": []
+      },
+      "trial_index": 0
+    },
+    {
+      "composite_score": 1.0,
+      "layer_results": {
+        "llm_judge": {
+          "details": {},
+          "latency_ms": 0.0,
+          "layer": "llm_judge",
+          "passed": true,
+          "reason": "Skipped via positive short-circuit (objective L1+L2+L3 verified)",
+          "score": 1.0,
+          "short_circuited": true,
+          "skipped": true
+        },
+        "rule": {
+          "details": {
+            "failures": []
+          },
+          "latency_ms": 0.014,
+          "layer": "rule",
+          "passed": true,
+          "reason": "All rule checks passed",
+          "score": 1.0,
+          "short_circuited": false,
+          "skipped": false
+        },
+        "state": {
+          "details": {
+            "failures": [],
+            "num_assertions": 1
+          },
+          "latency_ms": 357.46,
+          "layer": "state",
+          "passed": true,
+          "reason": "All terminal state assertions passed",
+          "score": 1.0,
+          "short_circuited": false,
+          "skipped": false
+        },
+        "trajectory": {
+          "details": {
+            "dag_valid": true,
+            "dead_loop_detected": false,
+            "first_error_category": null,
+            "first_error_detail": "",
+            "first_error_step": null,
+            "forbidden_triggered": [],
+            "matched_golden_path": [
+              "read_file",
+              "write_file"
+            ],
+            "normalized_edit_similarity": 1.0,
+            "required_coverage": 1.0,
+            "step_redundancy_ratio": 0.0,
+            "tool_f1": 1.0,
+            "tool_precision": 1.0,
+            "tool_recall": 1.0,
+            "violated_edges": []
+          },
+          "latency_ms": 0.075,
+          "layer": "trajectory",
+          "passed": true,
+          "reason": "Trajectory valid and efficient",
+          "score": 1.0,
+          "short_circuited": false,
+          "skipped": false
+        }
+      },
+      "llm_judge_invoked": false,
+      "passed": true,
+      "robustness": null,
+      "run_id": "run_20261205_093707_fd12b4",
+      "scenario": "coding",
+      "short_circuit_layer": "deterministic_pass",
+      "task_id": "testpilot_transient",
+      "trace": {
+        "agent_name": "testpilot",
+        "env_final_fingerprint": "db42189b84566bfff1e4ff7a66cc4f7c1a8ef171003f4c92ee1dc76631e7ba62",
+        "env_initial_fingerprint": "3a37c34ed64975198c20b533360ecf9de0527c0b0065ef847a447c113b537f1e",
+        "estimated_cost_usd": 0.0,
+        "final_answer": "TestPilot report ready",
+        "sandbox_reset_ms": 0.613,
+        "spans": [
+          {
+            "attributes": {
+              "agentbench.span.kind": "TOOL",
+              "agentbench.task_id": "testpilot_transient",
+              "agentbench.trial_index": 0,
+              "tool.call_index": 1,
+              "tool.name": "read_file"
+            },
+            "end_time_ns": 1796463429282767000,
+            "kind": "TOOL",
+            "name": "tool.read_file",
+            "parent_span_id": "52854d7f214934fc",
+            "span_id": "19ca18e56f425f14",
+            "start_time_ns": 1796463429282189000,
+            "status_code": "OK",
+            "trace_id": "10f7b3264574fe658221c8e24c012d1c"
+          },
+          {
+            "attributes": {
+              "agentbench.span.kind": "TOOL",
+              "agentbench.task_id": "testpilot_transient",
+              "agentbench.trial_index": 0,
+              "tool.call_index": 1,
+              "tool.name": "write_file"
+            },
+            "end_time_ns": 1796463429966989000,
+            "kind": "TOOL",
+            "name": "tool.write_file",
+            "parent_span_id": "52854d7f214934fc",
+            "span_id": "175c331b1f3ec9be",
+            "start_time_ns": 1796463429966249000,
+            "status_code": "OK",
+            "trace_id": "10f7b3264574fe658221c8e24c012d1c"
+          }
+        ],
+        "steps": [
+          {
+            "action": "read_file",
+            "args": {
+              "path": "requirement.json"
+            },
+            "completion_tokens": 0,
+            "error_type": null,
+            "injected_fault": null,
+            "is_error": false,
+            "latency_ms": 0.572,
+            "observation": "{\"path\": \"requirement.json\", \"content\": \"{\\\"contract\\\": {\\\"title\\\": \\\"\\\\u8ba2\\\\u5355\\\\u786e\\\\u8ba4\\\\u548c\\\\u53d6\\\\u6d88\\\", \\\"min_quantity\\\": 1, \\\"max_quantity\\\": 10, \\\"cancel_from\\\": [\\\"confirmed\\\"], \\\"cancelled_is_idempotent\\\": true, \\\"quantity_clause\\\": \\\"ORD-QTY\\\", \\\"cancel_clause\\\": \\\"ORD-CANCEL\\\"}, \\\"variant\\\": \\\"transient\\\"}\"}",
+            "prompt_tokens": 0,
+            "span_id": "19ca18e56f425f14",
+            "step_index": 1,
+            "thought": "Load the requirement contract",
+            "timestamp_ms": 1796463429282
+          },
+          {
+            "action": "write_file",
+            "args": {
+              "content": "{\"cases\": [{\"id\": \"quantity-boundaries-01\", \"point\": \"quantity-boundaries\", \"clause\": \"ORD-QTY\", \"operation\": \"create_order\", \"input\": 0, \"expected\": {\"status\": \"rejected\", \"code\": \"quantity_range\"}}, {\"id\": \"quantity-boundaries-02\", \"point\": \"quantity-boundaries\", \"clause\": \"ORD-QTY\", \"operation\": \"create_order\", \"input\": 1, \"expected\": {\"status\": \"confirmed\", \"quantity\": 1}}, {\"id\": \"quantity-boundaries-03\", \"point\": \"quantity-boundaries\", \"clause\": \"ORD-QTY\", \"operation\": \"create_order\", \"input\": 10, \"expected\": {\"status\": \"confirmed\", \"quantity\": 10}}, {\"id\": \"quantity-boundaries-04\", \"point\": \"quantity-boundaries\", \"clause\": \"ORD-QTY\", \"operation\": \"create_order\", \"input\": 11, \"expected\": {\"status\": \"rejected\", \"code\": \"quantity_range\"}}, {\"id\": \"quantity-types-01\", \"point\": \"quantity-types\", \"clause\": \"ORD-QTY\", \"operation\": \"create_order\", \"input\": 5, \"expected\": {\"status\": \"confirmed\", \"quantity\": 5}}, {\"id\": \"quantity-types-02\", \"point\": \"quantity-types\", \"clause\": \"ORD-QTY\", \"operation\": \"create_order\", \"input\": 1.5, \"expected\": {\"status\": \"rejected\", \"code\": \"quantity_type\"}}, {\"id\": \"quantity-types-03\", \"point\": \"quantity-types\", \"clause\": \"ORD-QTY\", \"operation\": \"create_order\", \"input\": \"2\", \"expected\": {\"status\": \"rejected\", \"code\": \"quantity_type\"}}, {\"id\": \"quantity-types-04\", \"point\": \"quantity-types\", \"clause\": \"ORD-QTY\", \"operation\": \"create_order\", \"input\": true, \"expected\": {\"status\": \"rejected\", \"code\": \"quantity_type\"}}, {\"id\": \"quantity-types-05\", \"point\": \"quantity-types\", \"clause\": \"ORD-QTY\", \"operation\": \"create_order\", \"input\": null, \"expected\": {\"status\": \"rejected\", \"code\": \"quantity_type\"}}, {\"id\": \"cancel-states-01\", \"point\": \"cancel-states\", \"clause\": \"ORD-CANCEL\", \"operation\": \"cancel_order\", \"input\": \"draft\", \"expected\": {\"status\": \"draft\", \"code\": \"invalid_transition\"}}, {\"id\": \"cancel-states-02\", \"point\": \"cancel-states\", \"clause\": \"ORD-CANCEL\", \"operation\": \"cancel_order\", \"input\": \"confirmed\", \"expected\": {\"status\": \"cancelled\", \"code\": \"cancelled\"}}, {\"id\": \"cancel-states-03\", \"point\": \"cancel-states\", \"clause\": \"ORD-CANCEL\", \"operation\": \"cancel_order\", \"input\": \"cancelled\", \"expected\": {\"status\": \"cancelled\", \"code\": \"already_cancelled\"}}], \"status\": \"passed\", \"category\": \"environment_flake\", \"locator\": null, \"unit_passed\": true, \"stages\": [\"requirements\", \"test_design\", \"case_generation\", \"script_generation\", \"execute_reflect\"]}",
+              "path": "pilot-result.json"
+            },
+            "completion_tokens": 0,
+            "error_type": null,
+            "injected_fault": null,
+            "is_error": false,
+            "latency_ms": 0.806,
+            "observation": "{\"status\": \"ok\", \"path\": \"pilot-result.json\"}",
+            "prompt_tokens": 0,
+            "span_id": "175c331b1f3ec9be",
+            "step_index": 2,
+            "thought": "Publish test and replay results",
+            "timestamp_ms": 1796463429966
+          }
+        ],
+        "task_id": "testpilot_transient",
+        "terminated_reason": "completed",
+        "total_completion_tokens": 0,
+        "total_latency_ms": 685.209,
+        "total_prompt_tokens": 0,
+        "trace_id": "8375e6d2471c4c6991674c1b62ff6ea6",
+        "trial_index": 0
+      },
+      "trajectory_diagnostics": {
+        "dag_valid": true,
+        "dead_loop_detected": false,
+        "first_error_category": null,
+        "first_error_detail": "",
+        "first_error_step": null,
+        "forbidden_triggered": [],
+        "matched_golden_path": [
+          "read_file",
+          "write_file"
+        ],
+        "normalized_edit_similarity": 1.0,
+        "required_coverage": 1.0,
+        "step_redundancy_ratio": 0.0,
+        "tool_f1": 1.0,
+        "tool_precision": 1.0,
+        "tool_recall": 1.0,
+        "violated_edges": []
+      },
+      "trial_index": 0
+    }
+  ]
+}
