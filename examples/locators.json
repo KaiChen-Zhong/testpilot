@@ -1,5 +1,5 @@
 {
   "cancel_order": {
-    "value": "cancel-order"
+    "value": "order-cancel-v2"
   }
 }
