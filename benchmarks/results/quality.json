@@ -1,6 +1,6 @@
 {
   "generated_cases": 12,
-  "generation_ms": 2.149,
+  "generation_ms": 2.513,
   "schema_version": 1,
   "source_sha256": "bcd86cf8b780d8e67ee196d727d8a36c424e4742e43e00cdab9052609feef906",
   "suites": {
@@ -26,7 +26,7 @@
         "timeout": 0,
         "total": 57
       },
-      "suite_runtime_seconds": 1.349
+      "suite_runtime_seconds": 1.806
     },
     "manual": {
       "branch": {
@@ -50,7 +50,7 @@
         "timeout": 0,
         "total": 57
       },
-      "suite_runtime_seconds": 1.377
+      "suite_runtime_seconds": 1.633
     }
   },
   "tools": {

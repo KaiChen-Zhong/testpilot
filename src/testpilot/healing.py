@@ -11,15 +11,45 @@ FINGERPRINT = r"""
 element => {
     const norm = s => (s || '').trim().toLowerCase().replace(/\s+/g, ' ');
     const box = element.getBoundingClientRect();
-    const parent = element.parentElement;
-    const region = parent.closest('section, main');
+    const parent = element.parentElement || document.body;
+    const region = parent.closest(
+        'section[aria-label], form[aria-label], main[aria-label], section, main'
+    );
+    let labelText = '';
+    if (element.id) {
+        const lbl = document.querySelector(`label[for="${CSS.escape(element.id)}"]`);
+        if (lbl) labelText = norm(lbl.innerText);
+    }
+    if (!labelText) {
+        const wrapping = element.closest('label');
+        if (wrapping) labelText = norm(wrapping.innerText);
+    }
+    const rawName = (
+        element.getAttribute('aria-label')
+        || labelText
+        || element.getAttribute('placeholder')
+        || element.innerText
+        || element.value
+        || ''
+    );
+    const roleMap = {button: 'button', a: 'link', input: 'textbox', select: 'combobox'};
+    const role = (
+        element.getAttribute('role')
+        || roleMap[element.tagName.toLowerCase()]
+        || element.tagName.toLowerCase()
+    );
     return {
-        name: norm(element.getAttribute('aria-label') || element.innerText),
+        name: norm(rawName),
+        label: labelText,
+        placeholder: norm(element.getAttribute('placeholder')),
         tag: element.tagName.toLowerCase(),
+        role: role,
+        input_type: norm(element.getAttribute('type')),
         parent: parent.tagName.toLowerCase(),
         region: norm(region?.getAttribute('aria-label')),
         neighbors: [...parent.children].filter(e => e !== element).map(e => e.tagName).slice(0, 8),
         x: box.x, y: box.y,
+        width: box.width, height: box.height,
         value: element.getAttribute('data-testid')
     };
 }

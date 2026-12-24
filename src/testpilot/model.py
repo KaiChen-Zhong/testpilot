@@ -1,6 +1,11 @@
+"""OpenAI-compatible LLM & VLM client with schema retries and token/cost telemetry."""
+
+from __future__ import annotations
+
 import base64
 import json
 import os
+import time
 from pathlib import Path
 
 import httpx
@@ -19,13 +24,51 @@ class TriageReview(BaseModel):
 class VisualVote(BaseModel):
     model_config = ConfigDict(extra="forbid")
     candidate: int | None = Field(default=None, ge=0, le=11)
+    confidence: float = Field(default=0.8, ge=0.0, le=1.0)
+    reason: str = Field(default="", max_length=300)
+
+
+class GeneratedTestPlan(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    test_code: str = Field(min_length=20)
+    rationale: str = Field(default="", max_length=500)
+
+
+class ReflectionDecision(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    classification: str = Field(
+        pattern=r"^(test_code_error|coverage_gap|suspected_product_bug|converged)$"
+    )
+    reason: str = Field(min_length=1, max_length=400)
+    additional_test_code: str = Field(default="")
 
 
 class ModelClient:
-    def __init__(self, endpoint: str, model: str, key: str | None):
+    def __init__(
+        self,
+        endpoint: str,
+        model: str,
+        key: str | None,
+        *,
+        vlm_model: str | None = None,
+        max_schema_retries: int = 1,
+    ):
         self.url = endpoint.rstrip("/") + "/chat/completions"
         self.model = model
+        self.vlm_model = vlm_model or model
         self.key = key
+        self.max_schema_retries = max_schema_retries
+        self.telemetry: dict = {
+            "calls": 0,
+            "schema_retries": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "total_latency_ms": 0.0,
+            "estimated_cost_usd": 0.0,
+            "model": model,
+            "vlm_model": self.vlm_model,
+        }
 
     @classmethod
     def from_env(cls):
@@ -33,9 +76,43 @@ class ModelClient:
         model = os.environ.get("TESTPILOT_MODEL_NAME")
         if bool(endpoint) != bool(model):
             raise ValueError("Set both TESTPILOT_MODEL_BASE_URL and TESTPILOT_MODEL_NAME")
-        return cls(endpoint, model, os.environ.get("TESTPILOT_MODEL_API_KEY")) if endpoint else None
+        if not endpoint:
+            return None
+        return cls(
+            endpoint,
+            model,
+            os.environ.get("TESTPILOT_MODEL_API_KEY"),
+            vlm_model=os.environ.get("TESTPILOT_VLM_MODEL_NAME"),
+        )
 
-    def complete(self, schema, instruction: str, payload: dict, images: list[Path] = ()):
+    def snapshot_telemetry(self) -> dict:
+        return dict(self.telemetry)
+
+    def _record_usage(self, data: dict, elapsed_ms: float) -> None:
+        usage = data.get("usage") or {}
+        prompt_t = int(usage.get("prompt_tokens", 0) or 0)
+        comp_t = int(usage.get("completion_tokens", 0) or 0)
+        total_t = int(usage.get("total_tokens", prompt_t + comp_t) or (prompt_t + comp_t))
+        self.telemetry["calls"] += 1
+        self.telemetry["prompt_tokens"] += prompt_t
+        self.telemetry["completion_tokens"] += comp_t
+        self.telemetry["total_tokens"] += total_t
+        self.telemetry["total_latency_ms"] = round(
+            self.telemetry["total_latency_ms"] + elapsed_ms, 3
+        )
+        # Reference cost estimation ($0.15/1M input, $0.60/1M output)
+        cost = (prompt_t * 0.15 + comp_t * 0.60) / 1_000_000.0
+        self.telemetry["estimated_cost_usd"] = round(self.telemetry["estimated_cost_usd"] + cost, 6)
+
+    def complete(
+        self,
+        schema,
+        instruction: str,
+        payload: dict,
+        images: list[Path] = (),
+        *,
+        use_vlm: bool = False,
+    ):
         prompt = instruction + "\nRespond with a JSON object matching this schema:\n"
         content = [{"type": "text", "text": json.dumps(payload, ensure_ascii=False)}]
         for path in images:
@@ -43,35 +120,59 @@ class ModelClient:
             content.append(
                 {
                     "type": "image_url",
-                    "image_url": {
-                        "url": f"data:image/png;base64,{encoded}",
-                    },
+                    "image_url": {"url": f"data:image/png;base64,{encoded}"},
                 }
             )
         headers = {"Authorization": f"Bearer {self.key}"} if self.key else {}
-        try:
-            response = httpx.post(
-                self.url,
-                headers=headers,
-                json={
-                    "model": self.model,
-                    "messages": [
+        messages: list[dict] = [
+            {
+                "role": "system",
+                "content": prompt + json.dumps(schema.model_json_schema()),
+            },
+            {"role": "user", "content": content if images else content[0]["text"]},
+        ]
+        chosen_model = self.vlm_model if use_vlm else self.model
+
+        last_err: Exception | None = None
+        for attempt in range(self.max_schema_retries + 1):
+            started = time.monotonic()
+            try:
+                response = httpx.post(
+                    self.url,
+                    headers=headers,
+                    json={
+                        "model": chosen_model,
+                        "messages": messages,
+                        "response_format": {"type": "json_object"},
+                    },
+                    timeout=45,
+                )
+                response.raise_for_status()
+                body = response.json()
+                self._record_usage(body, (time.monotonic() - started) * 1000.0)
+                raw_content = body["choices"][0]["message"]["content"]
+                return schema.model_validate_json(raw_content)
+            except httpx.HTTPError as exc:
+                last_err = exc
+                break
+            except (ValueError, KeyError, IndexError, TypeError) as exc:
+                last_err = exc
+                if attempt < self.max_schema_retries:
+                    self.telemetry["schema_retries"] += 1
+                    messages.append(
                         {
-                            "role": "system",
-                            "content": prompt + json.dumps(schema.model_json_schema()),
-                        },
-                        {"role": "user", "content": content if images else content[0]["text"]},
-                    ],
-                    "response_format": {"type": "json_object"},
-                },
-                timeout=30,
-            )
-            response.raise_for_status()
-            return schema.model_validate_json(response.json()["choices"][0]["message"]["content"])
-        except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError):
-            raise ValueError(
-                "Model request failed or returned an invalid structured result"
-            ) from None
+                            "role": "user",
+                            "content": (
+                                f"Previous response failed JSON schema validation: {exc}. "
+                                "Return only valid JSON matching the exact schema."
+                            ),
+                        }
+                    )
+                    continue
+                break
+        raise ValueError(
+            "Model request failed or returned an invalid structured result"
+        ) from last_err
 
     def parse(self, requirement: str) -> Contract:
         return self.complete(
@@ -87,11 +188,45 @@ class ModelClient:
             evidence,
         )
 
-    def vote(self, baseline: Path, candidates: list[Path], details: list[dict]) -> int | None:
+    def vote(self, baseline: Path, candidates: list[Path], details: list[dict]) -> VisualVote:
         return self.complete(
             VisualVote,
-            "Image 1 is the original UI control. Following images start at candidate index 0. "
-            "Identify the same control from the screenshots and metadata, or return null.",
+            "Image 1 is the persisted green-build baseline UI control. Following images start at "
+            "candidate index 0. Identify the semantically equivalent UI control after release "
+            "redesign, or return candidate=null if none match.",
             {"candidates": details},
             [baseline, *candidates],
-        ).candidate
+            use_vlm=True,
+        )
+
+    def generate_code_tests(self, module_spec: dict, source_code: str) -> GeneratedTestPlan:
+        return self.complete(
+            GeneratedTestPlan,
+            "Generate a standalone pytest test file covering equivalence classes, boundaries, "
+            "state transitions, and exception paths for the Python module. Do not use subprocess, "
+            "network, or file writes.",
+            {"spec": module_spec, "source": source_code[:12000]},
+        )
+
+    def reflect_on_tests(
+        self,
+        source_code: str,
+        current_tests: str,
+        failures: list[dict],
+        uncovered_branches: list[dict],
+        spec_clauses: list[str],
+    ) -> ReflectionDecision:
+        return self.complete(
+            ReflectionDecision,
+            "Analyze pytest failures and uncovered branches. If a failure violates an explicit "
+            "spec clause, classify as suspected_product_bug and DO NOT weaken assertions. "
+            "Otherwise provide additional pytest functions to fix test code errors or cover "
+            "uncovered branches.",
+            {
+                "source": source_code[:10000],
+                "current_tests": current_tests[:8000],
+                "failures": failures,
+                "uncovered_branches": uncovered_branches,
+                "spec_clauses": spec_clauses,
+            },
+        )

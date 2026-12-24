@@ -25,7 +25,7 @@
       },
       "initial_outcome": "passed",
       "reason": "initial_pass",
-      "seconds": 0.632,
+      "seconds": 0.413,
       "variant": "original"
     },
     {
@@ -42,7 +42,7 @@
       },
       "initial_outcome": "locator_missing",
       "reason": "repair_verified",
-      "seconds": 0.719,
+      "seconds": 0.783,
       "variant": "renamed"
     },
     {
@@ -59,7 +59,7 @@
       },
       "initial_outcome": "locator_missing",
       "reason": "repair_verified",
-      "seconds": 0.732,
+      "seconds": 0.763,
       "variant": "relocated"
     },
     {
@@ -76,7 +76,7 @@
       },
       "initial_outcome": "locator_missing",
       "reason": "repair_verified",
-      "seconds": 0.719,
+      "seconds": 0.75,
       "variant": "restyled"
     },
     {
@@ -93,7 +93,7 @@
       },
       "initial_outcome": "locator_missing",
       "reason": "ambiguous_candidates",
-      "seconds": 0.645,
+      "seconds": 0.665,
       "variant": "ambiguous"
     },
     {
@@ -110,7 +110,7 @@
       },
       "initial_outcome": "locator_missing",
       "reason": "below_confidence_threshold",
-      "seconds": 0.549,
+      "seconds": 0.555,
       "variant": "missing"
     },
     {
@@ -127,7 +127,7 @@
       },
       "initial_outcome": "locator_non_unique",
       "reason": "locator_non_unique",
-      "seconds": 0.29,
+      "seconds": 0.33,
       "variant": "duplicate_legacy"
     },
     {
@@ -144,7 +144,7 @@
       },
       "initial_outcome": "business_mismatch",
       "reason": "business_mismatch",
-      "seconds": 1.01,
+      "seconds": 1.022,
       "variant": "product_bug"
     },
     {
@@ -161,7 +161,7 @@
       },
       "initial_outcome": "locator_missing",
       "reason": "candidate_business_mismatch",
-      "seconds": 1.397,
+      "seconds": 1.362,
       "variant": "drift_product_bug"
     },
     {
@@ -178,7 +178,7 @@
       },
       "initial_outcome": "transient_http",
       "reason": "transient_response_cleared",
-      "seconds": 0.592,
+      "seconds": 0.68,
       "variant": "transient"
     }
   ],

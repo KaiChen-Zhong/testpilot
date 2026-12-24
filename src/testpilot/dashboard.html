@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TestPilot QA Control Plane</title>
+  <style>
+    :root {
+      --bg: #0f172a; --card: #1e293b; --muted: #94a3b8; --text: #f1f5f9;
+      --accent: #38bdf8; --ok: #22c55e; --warn: #f59e0b; --err: #ef4444; --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 14px/1.5 system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+    header { padding: 18px 28px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    header h1 { margin: 0; font-size: 19px; letter-spacing: .3px; }
+    header span { color: var(--muted); font-size: 13px; }
+    main { max-width: 1260px; margin: 0 auto; padding: 22px 28px; display: grid; gap: 18px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .kpi-label { color: var(--muted); font-size: 12px; text-transform: uppercase; }
+    .kpi-val { font-size: 24px; font-weight: 700; margin-top: 4px; color: var(--accent); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    button, select { background: #0ea5e9; color: #fff; border: 0; border-radius: 6px; padding: 8px 13px; font: inherit; cursor: pointer; }
+    button.sec { background: #334155; }
+    button.ok { background: #16a34a; }
+    button.err { background: #dc2626; }
+    select { background: #0f172a; border: 1px solid var(--border); color: var(--text); }
+    .grid { display: grid; grid-template-columns: 380px 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    .run-item { padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; cursor: pointer; }
+    .run-item:hover, .run-item.active { border-color: var(--accent); background: #172554; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+    .b-completed, .b-passed, .b-healed { background: #14532d; color: #86efac; }
+    .b-awaiting_review { background: #78350f; color: #fde68a; }
+    .b-failed, .b-rejected, .b-guard_blocked, .b-suspected_product_bug { background: #7f1d1d; color: #fca5a5; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+    pre { background: #0b1220; padding: 12px; border-radius: 8px; overflow: auto; max-height: 280px; font-size: 12px; }
+    .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+    .shots img { width: 100%; border-radius: 6px; border: 1px solid var(--border); background: #fff; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>TestPilot QA Control Plane</h1>
+  <span>LangGraph Reflection · Persisted UI Baselines · Human-in-the-Loop Gate</span>
+</header>
+<main>
+  <section class="kpis" id="kpis"></section>
+  <section class="card toolbar">
+    <button onclick="launchCodeRun()">Run AST Reflection (pricing_engine)</button>
+    <button class="sec" onclick="launchOrderReview()">Run Order Workflow (Review Gate)</button>
+    <select id="liveRelease">
+      <option value="v3_removed_testid_role">Live UI: v3_removed_testid_role</option>
+      <option value="v4_removed_testid_input_label">Live UI: v4_removed_testid_input_label</option>
+      <option value="v6_restyled_multi">Live UI: v6_restyled_multi</option>
+      <option value="v9b_drift_product_bug">Live UI: v9b_drift_product_bug</option>
+      <option value="v10_transient_503">Live UI: v10_transient_503</option>
+    </select>
+    <button class="sec" onclick="launchLiveUI()">Replay Live HTTP UI</button>
+    <span id="statusMsg" style="color:var(--muted)"></span>
+  </section>
+  <section class="grid">
+    <div class="card">
+      <h3 style="margin-top:0">Recent Runs</h3>
+      <div id="runList">Loading...</div>
+    </div>
+    <div class="card" id="detail">
+      <h3 style="margin-top:0">Run Inspector</h3>
+      <p style="color:var(--muted)">Select a run on the left or trigger a new workflow above.</p>
+    </div>
+  </section>
+</main>
+<script>
+let selectedRun = null;
+async function api(path, opts) {
+  const r = await fetch(path, opts);
+  const data = await r.json();
+  if (!r.ok) throw new Error(data.detail || JSON.stringify(data));
+  return data;
+}
+function setMsg(txt) { document.getElementById('statusMsg').textContent = txt; }
+async function refresh() {
+  const [m, runs] = await Promise.all([api('/api/metrics'), api('/api/runs')]);
+  document.getElementById('kpis').innerHTML = [
+    ['Total Runs', m.total_runs],
+    ['Awaiting Review', m.awaiting_review],
+    ['Healed UI Runs', m.healed_runs],
+    ['Avg Branch Cov', m.avg_final_branch_coverage !== null ? (m.avg_final_branch_coverage * 100).toFixed(1) + '%' : '—'],
+    ['Persisted Baselines', m.persisted_baselines],
+    ['Guard Violations Blocked', m.guard_blocked_runs],
+  ].map(([k, v]) => `<div class="card"><div class="kpi-label">${k}</div><div class="kpi-val">${v}</div></div>`).join('');
+  const listEl = document.getElementById('runList');
+  if (!runs.length) { listEl.innerHTML = '<p style="color:var(--muted)">No runs yet.</p>'; return; }
+  listEl.innerHTML = runs.map(r => `
+    <div class="run-item ${selectedRun === r.run_id ? 'active' : ''}" onclick="loadRun('${r.run_id}')">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <strong>${r.kind}</strong>
+        <span class="badge b-${r.status}">${r.status}</span>
+      </div>
+      <div style="color:var(--muted);font-size:12px;margin-top:4px">${r.run_id.slice(0,8)} · ${r.summary || ''}</div>
+    </div>`).join('');
+  if (selectedRun) await loadRun(selectedRun);
+}
+async function loadRun(id) {
+  selectedRun = id;
+  const r = await api('/api/runs/' + id);
+  let html = `<div style="display:flex;justify-content:space-between;align-items:center">
+    <h3 style="margin:0">${r.kind || 'order'} · ${id.slice(0,8)}</h3>
+    <span class="badge b-${r.status}">${r.status}</span></div>`;
+  if (r.status === 'awaiting_review') {
+    html += `<div style="margin:12px 0;display:flex;gap:8px">
+      <button class="ok" onclick="submitReview('${id}','approve')">Approve & Execute</button>
+      <button class="err" onclick="submitReview('${id}','reject')">Reject</button></div>`;
+  }
+  if (r.iterations && r.iterations.length) {
+    html += `<h4>Reflection Iterations</h4><table><tr><th>Round</th><th>Passed</th><th>Line Cov</th><th>Branch Cov</th><th>Uncovered</th></tr>` +
+      r.iterations.map(it => `<tr><td>${it.iteration}</td><td>${it.passed}</td><td>${(it.line_rate*100).toFixed(1)}% (${it.covered_lines}/${it.num_statements})</td><td>${(it.branch_rate*100).toFixed(1)}% (${it.covered_branches}/${it.num_branches})</td><td>${it.uncovered_count}</td></tr>`).join('') + `</table>`;
+  }
+  if (r.healed_controls && Object.keys(r.healed_controls).length) {
+    html += `<h4>Verified Locator Repairs (Persisted Baseline)</h4><table><tr><th>Control</th><th>Before</th><th>After</th><th>Score</th></tr>` +
+      Object.entries(r.healed_controls).map(([k,v]) => `<tr><td>${k}</td><td>${v.before.strategy}:${v.before.value}</td><td><strong>${v.after.strategy}:${v.after.value}</strong></td><td>${v.score}</td></tr>`).join('') + `</table>`;
+  }
+  const shots = [];
+  if (r.evidence) {
+    for (const ev of r.evidence) {
+      for (const f of (ev.files || [])) {
+        if (f.endsWith('.png')) shots.push(f);
+      }
+    }
+  }
+  if (shots.length) {
+    html += `<h4>Browser Evidence</h4><div class="shots">` +
+      shots.slice(0, 6).map(f => `<div><div style="font-size:11px;color:var(--muted)">${f}</div><img src="/api/artifacts/${id}/${f}" /></div>`).join('') + `</div>`;
+  }
+  html += `<h4>Raw Report</h4><pre>${JSON.stringify(r, null, 2)}</pre>`;
+  document.getElementById('detail').innerHTML = html;
+}
+async function submitReview(id, decision) {
+  setMsg('Resuming run...');
+  await api(`/api/runs/${id}/review`, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({decision})});
+  setMsg('Review submitted: ' + decision);
+  await refresh();
+}
+async function launchCodeRun() {
+  setMsg('Running Tree-sitter AST + Reflection...');
+  const r = await api('/api/runs/code', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({target_file:'src/testpilot/pricing_engine.py', module_name:'testpilot.pricing_engine', max_rounds:3})});
+  selectedRun = r.run_id; setMsg('Code reflection finished: ' + r.status); await refresh();
+}
+async function launchOrderReview() {
+  setMsg('Starting review-gated workflow...');
+  const req = {title:'Order Policy', min_quantity:1, max_quantity:10, cancel_from:['confirmed'], cancelled_is_idempotent:true, quantity_clause:'ORD-QTY', cancel_clause:'ORD-CANCEL'};
+  const r = await api('/api/runs/order', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({requirement:req, variant:'renamed', review:true})});
+  selectedRun = r.run_id; setMsg('Paused for human review'); await refresh();
+}
+async function launchLiveUI() {
+  const rel = document.getElementById('liveRelease').value;
+  setMsg('Replaying live HTTP release ' + rel + '...');
+  const r = await api('/api/ui/live-replay', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({release:rel, heal:true})});
+  selectedRun = r.run_id; setMsg('Live replay finished: ' + r.status); await refresh();
+}
+refresh();
+</script>
+</body>
+</html>

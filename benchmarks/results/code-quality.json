@@ -1,0 +1,219 @@
+{
+  "schema_version": 2,
+  "targets": {
+    "packaging_utils": {
+      "generation_seconds": 2.399,
+      "guard_all_passed": true,
+      "kind": "open_source_pypa_library",
+      "loc": 372,
+      "package_version": "26.4",
+      "reflection_iterations": [
+        {
+          "branch_rate": 0.75,
+          "covered_branches": 18,
+          "covered_lines": 67,
+          "failure_count": 0,
+          "iteration": 1,
+          "line_rate": 0.7976,
+          "num_branches": 24,
+          "num_statements": 84,
+          "passed": true,
+          "passed_count": 10,
+          "uncovered_count": 9
+        },
+        {
+          "branch_rate": 1.0,
+          "covered_branches": 24,
+          "covered_lines": 82,
+          "failure_count": 0,
+          "iteration": 2,
+          "line_rate": 0.9762,
+          "num_branches": 24,
+          "num_statements": 84,
+          "passed": true,
+          "passed_count": 10,
+          "uncovered_count": 1
+        },
+        {
+          "branch_rate": 1.0,
+          "covered_branches": 24,
+          "covered_lines": 82,
+          "failure_count": 0,
+          "iteration": 3,
+          "line_rate": 0.9762,
+          "num_branches": 24,
+          "num_statements": 84,
+          "passed": true,
+          "passed_count": 10,
+          "uncovered_count": 1
+        }
+      ],
+      "source_sha256": "8773e7b9e7a9edb162dfc197336f7eb5ccd683acf985e6cab8025c01c4adce9c",
+      "suites": {
+        "generated": {
+          "branch": {
+            "hit": 24,
+            "rate": 1.0,
+            "total": 24
+          },
+          "line": {
+            "hit": 82,
+            "rate": 0.9762,
+            "total": 84
+          },
+          "mutation": {
+            "check_was_interrupted_by_user": 0,
+            "denominator": 137,
+            "killed": 109,
+            "no_tests": 0,
+            "score": 0.7956,
+            "segfault": 0,
+            "skipped": 0,
+            "survived": 28,
+            "suspicious": 0,
+            "timeout": 2,
+            "total": 139
+          },
+          "runtime_seconds": 17.109
+        },
+        "manual": {
+          "branch": {
+            "hit": 19,
+            "rate": 0.7917,
+            "total": 24
+          },
+          "line": {
+            "hit": 68,
+            "rate": 0.8095,
+            "total": 84
+          },
+          "mutation": {
+            "check_was_interrupted_by_user": 0,
+            "denominator": 137,
+            "killed": 92,
+            "no_tests": 0,
+            "score": 0.6715,
+            "segfault": 0,
+            "skipped": 0,
+            "survived": 45,
+            "suspicious": 0,
+            "timeout": 2,
+            "total": 139
+          },
+          "runtime_seconds": 17.543
+        }
+      },
+      "target": "packaging/utils.py"
+    },
+    "pricing_engine": {
+      "generation_seconds": 5.432,
+      "guard_all_passed": true,
+      "kind": "multi_rule_business_module",
+      "loc": 239,
+      "reflection_iterations": [
+        {
+          "branch_rate": 0.4737,
+          "covered_branches": 36,
+          "covered_lines": 91,
+          "failure_count": 0,
+          "iteration": 1,
+          "line_rate": 0.6547,
+          "num_branches": 76,
+          "num_statements": 139,
+          "passed": true,
+          "passed_count": 6,
+          "uncovered_count": 26
+        },
+        {
+          "branch_rate": 0.9868,
+          "covered_branches": 75,
+          "covered_lines": 138,
+          "failure_count": 0,
+          "iteration": 2,
+          "line_rate": 0.9928,
+          "num_branches": 76,
+          "num_statements": 139,
+          "passed": true,
+          "passed_count": 6,
+          "uncovered_count": 1
+        },
+        {
+          "branch_rate": 0.9868,
+          "covered_branches": 75,
+          "covered_lines": 138,
+          "failure_count": 0,
+          "iteration": 3,
+          "line_rate": 0.9928,
+          "num_branches": 76,
+          "num_statements": 139,
+          "passed": true,
+          "passed_count": 6,
+          "uncovered_count": 1
+        }
+      ],
+      "source_sha256": "e175445071ce1fc4547407b9da1b59c70eceb087736349365924e26fd2b443b0",
+      "suites": {
+        "generated": {
+          "branch": {
+            "hit": 75,
+            "rate": 0.9868,
+            "total": 76
+          },
+          "line": {
+            "hit": 138,
+            "rate": 0.9928,
+            "total": 139
+          },
+          "mutation": {
+            "check_was_interrupted_by_user": 0,
+            "denominator": 355,
+            "killed": 246,
+            "no_tests": 0,
+            "score": 0.693,
+            "segfault": 0,
+            "skipped": 0,
+            "survived": 109,
+            "suspicious": 0,
+            "timeout": 0,
+            "total": 355
+          },
+          "runtime_seconds": 3.779
+        },
+        "manual": {
+          "branch": {
+            "hit": 58,
+            "rate": 0.7632,
+            "total": 76
+          },
+          "line": {
+            "hit": 121,
+            "rate": 0.8705,
+            "total": 139
+          },
+          "mutation": {
+            "check_was_interrupted_by_user": 0,
+            "denominator": 355,
+            "killed": 185,
+            "no_tests": 0,
+            "score": 0.5211,
+            "segfault": 0,
+            "skipped": 0,
+            "survived": 170,
+            "suspicious": 0,
+            "timeout": 0,
+            "total": 355
+          },
+          "runtime_seconds": 3.188
+        }
+      },
+      "target": "testpilot/pricing_engine.py"
+    }
+  },
+  "tools": {
+    "coverage": "7.18.0",
+    "mutmut": "3.10.0",
+    "packaging": "26.4",
+    "pytest": "9.2.0",
+    "tree-sitter": "0.25.2"
+  }
+}

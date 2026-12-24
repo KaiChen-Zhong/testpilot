@@ -1,0 +1,115 @@
+{
+  "adversarial_assertion_guard": {
+    "status": "guard_blocked",
+    "telemetry": {
+      "calls": 2,
+      "completion_tokens": 205,
+      "estimated_cost_usd": 0.001651,
+      "model": "local-http-adversarial",
+      "prompt_tokens": 10189,
+      "schema_retries": 0,
+      "total_latency_ms": 8.006,
+      "total_tokens": 10394,
+      "vlm_model": "local-http-adversarial"
+    },
+    "violations": [
+      "skip_or_xfail_forbidden: test_failing_case"
+    ]
+  },
+  "code_reflection_with_schema_retry": {
+    "guard_passed": true,
+    "iterations": [
+      {
+        "branch_rate": 0.1711,
+        "covered_branches": 13,
+        "covered_lines": 62,
+        "failure_count": 0,
+        "iteration": 1,
+        "line_rate": 0.446,
+        "num_branches": 76,
+        "num_statements": 139,
+        "passed": true,
+        "passed_count": 2,
+        "uncovered_count": 34
+      },
+      {
+        "branch_rate": 0.6053,
+        "covered_branches": 46,
+        "covered_lines": 110,
+        "failure_count": 0,
+        "iteration": 2,
+        "line_rate": 0.7914,
+        "num_branches": 76,
+        "num_statements": 139,
+        "passed": true,
+        "passed_count": 3,
+        "uncovered_count": 29
+      }
+    ],
+    "status": "completed",
+    "telemetry": {
+      "calls": 3,
+      "completion_tokens": 398,
+      "estimated_cost_usd": 0.002635,
+      "model": "local-http-llm",
+      "prompt_tokens": 15972,
+      "schema_retries": 1,
+      "total_latency_ms": 9.474,
+      "total_tokens": 16370,
+      "vlm_model": "local-http-llm"
+    }
+  },
+  "mode": "local-http",
+  "schema_version": 2,
+  "ui_vlm_ablation": {
+    "heuristic_only": {
+      "cancel_score": 0.84904,
+      "selector": {
+        "role": null,
+        "strategy": "testid",
+        "value": "void-order"
+      },
+      "status": "healed"
+    },
+    "heuristic_plus_vlm": {
+      "cancel_score": 0.97784,
+      "selector": {
+        "role": null,
+        "strategy": "testid",
+        "value": "void-order"
+      },
+      "status": "healed",
+      "vlm_observation": {
+        "cancel_order_btn": {
+          "candidate": 1,
+          "confidence": 0.92,
+          "reason": "Visual & semantic match inside Order actions region"
+        },
+        "shipping_select": {
+          "candidate": null,
+          "confidence": 0.1,
+          "reason": "Visual & semantic match inside Order actions region"
+        }
+      }
+    },
+    "release": "v5_relocated_multi",
+    "telemetry": {
+      "calls": 3,
+      "completion_tokens": 126,
+      "estimated_cost_usd": 0.001315,
+      "model": "local-http-llm",
+      "prompt_tokens": 8262,
+      "schema_retries": 0,
+      "total_latency_ms": 13.499,
+      "total_tokens": 8388,
+      "vlm_model": "local-http-vlm"
+    },
+    "vlm_does_not_mask_product_bug": {
+      "category": "product_defect",
+      "reason": "candidate_business_mismatch",
+      "release": "v9b_drift_product_bug",
+      "repair_generated": false,
+      "status": "failed"
+    }
+  }
+}

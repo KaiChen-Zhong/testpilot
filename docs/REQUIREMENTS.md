@@ -1,51 +1,39 @@
-# TestPilot 需求与技术设计
+# TestPilot 需求与技术设计（v0.2）
 
 ## 目标与交付范围
 
-给 QA 工程师一条可复现的路径，将需求转成带条款映射的测试点、可执行 pytest 和 Playwright 用例、可审计的报告以及经过回放验证的定位器修复 PR。首个业务样例是本地订单页及其 Python 规则模块。输入为受类型校验的 JSON 业务合同，附加 OpenAI 兼容模型时支持从自然语言需求提取同一合同。浏览器执行器提供受控本地订单夹具，新增业务需实现相应驱动及业务断言。
+TestPilot 面向 AI for QA 生产实践，提供两条可复现、可审计、具备防误修与防作弊门禁的智能测试流水线：
 
-| 编号 | 需求 | 验收 |
+1. **代码单测 Multi-Agent 反思流水线**：通过 Tree-sitter 解析任意 Python 业务或开源模块 AST，经 LangGraph 状态机驱动需求/AST 分析、测试点设计、可选人工审阅、代码生成、隔离执行（`coverage.py --branch`）与**多轮条件回环反思**；每轮写入前强制通过静态 AST 安全守卫与反断言弱化门禁。
+2. **UI 自动化持久化基线与多策略自愈流水线**：在绿建阶段将多类控件（输入框、下拉框、按钮）的 DOM/ARIA/局部截图指纹持久化至 SQLite 基线库；发版定位失效时支持 `testid / label / placeholder / role+name / css` 多策略候选生成、5 通道评分 + 可选 VLM 重排，并仅在全新浏览器上下文完成 **HTTP 响应 + DOM UI + 真实后端状态** 复验后产出修复提案与单文件 GitHub 草稿 PR。
+
+| 编号 | 需求 | 验收标准 |
 |---|---|---|
-| R1 | LangGraph 连接需求解析、测试点设计、用例生成、脚本生成、执行与反思五个角色 | 记录五阶段事件。审阅节点以 SQLite 持久化，跨进程批准、拒绝均可复现 |
-| R2 | 使用等价类、边界值、状态迁移生成用例 | 每个测试点链接需求条款。验证最小值、最大值及双侧边界，非法数值类型，以及取消前后的状态规则 |
-| R3 | 生成可执行 pytest 和 Playwright 脚本 | Tree-sitter 验证固定模板生成的 Python。输入只能决定类型化参数与字面值。每个用例绑定独立业务期望 |
-| R4 | 量化用例质量 | 人工与生成套件隔离运行，在同一业务源码上分别输出 coverage.py 语句/分支覆盖及 mutmut 原始结果、分母与得分 |
-| R5 | 检测 UI 定位失效并验证修复 | 采集 DOM 及 ARIA、局部截图与整页截图。仅在旧定位器找不到元素、候选唯一且分差达标时尝试修复。全新浏览器上下文回放并校验 HTTP、页面及业务状态 |
-| R6 | 失败归因 | 留存浏览器控制台、截图、接口响应与业务差异。规则基于证据判断脚本问题、产品缺陷、环境抖动或未决。可选 LLM 对有证据的结论复核 |
-| R7 | 提交修复 PR | 经验证的修复生成单文件 JSON 差异。发布前核对提案、基线及远端内容，只提交定位器改动。可在工作流中用显式启用的发布选项自动创建草稿 PR |
-| R8 | 工具接入与反向评测 | MCP stdio 暴露规划和受控浏览器回放。在 AgentBench-Lite 中运行真实 TestPilot 图，以 Harness 的规则/状态/轨迹评分验证产出 |
-| R9 | 可复现发布证据 | 项目独立启动，提交锁文件、CI、基线原始数据、浏览器回放汇总、Harness 汇总和运行指南 |
+| R1 | LangGraph 多阶段编排与跨进程人工审阅 | 支持订单合同流与任意代码模块流；SQLite 检查点 + 进程锁保证跨进程或 Web UI 批准/拒绝可复现 |
+| R2 | 等价类、边界值、状态迁移与异常路径覆盖 | 每个测试点关联条款或 AST 分支行号，覆盖边界双侧、非法类型、状态机守卫与 doctest 契约 |
+| R3 | Tree-sitter 真实 AST 解析与安全代码生成 | 解析任意 `.py` 的函数签名、类型标注、dataclass、常量、分支表达式与 doctest；拦截危险导入/调用与语法错误 |
+| R4 | 覆盖率反馈反思闭环与防断言弱化守卫 | LangGraph 条件边根据 `coverage.py` 缺失分支回环迭代；拦截删除通过用例、降低断言数、`skip/xfail`、永真断言及篡改受保护规格测试（`test_spec_*`） |
+| R5 | 真实复杂度业务与开源库变异质量评测 | 在 239 行 `pricing_engine.py`（355 变异）及 PyPA `packaging.utils`（137 变异）上与手写基线隔离对比 coverage + mutmut |
+| R6 | 绿建持久化基线与真实 HTTP 多策略 UI 自愈 | 绿建指纹入库 SQLite；真实 FastAPI/Uvicorn 多控件应用 11 场景回放覆盖 `data-testid` 彻底移除、多控件并发改版、歧义/缺失/产品缺陷/瞬时 503，零误修 |
+| R7 | 失败归因与多模态 LLM/VLM 遥测 | 区分 `script_issue / product_defect / environment_flake / unknown`；OpenAI 兼容客户端支持 JSON Schema 自动重试及 Token/时延/成本遥测 |
+| R8 | 受控单文件 GitHub 草稿 PR 发布 | 发布前全新浏览器复现提案、核对远端基准防覆盖、按内容哈希幂等复用 PR，始终以 `draft=True` 创建 |
+| R9 | 控制面服务、Web 看板、MCP 与容器化 | FastAPI 提供 REST API + 审阅与截图证据看板 + 指标聚合 + 路径穿越防护；MCP stdio 暴露 4 个工具；提供加固 Dockerfile / docker-compose 与灰度上线方案 |
+| R10 | AgentBench-Lite 反向评测闭环 | 将真实 TestPilot 图接入项目 1 Harness，以独立 held-out 断言验证正向任务与负对照 |
 
-## 数据与执行
+## 架构与数据流
 
-- 合同包含标题、整数数量范围、取消状态约束和稳定条款 ID。每次规划生成稳定用例 ID。范围、类型及状态映射在边界校验。
-- Graph 将解析结果、测试点、用例、生成结果和执行摘要逐步写入状态。审阅在脚本生成前暂停，批准值只允许显式布尔类型。每次运行用 UUID，默认将检查点、生成物和日志写入私有本地目录。SQLite 运行入口采用本机进程锁来避免重复消费同一待审任务。
-- 本地演示走 Chromium。每个阶段有独立上下文，浏览器请求指向测试夹具，测试脚本通过固定执行入口访问浏览器。报告保存阶段、候选分组、判定依据、文件名和耗时。
-- 定位排序使用 ARIA 角色名称、元素语义与 DOM 邻域结构、截图像素和位置。候选按分数排序并记录阈值与差值。模棱两可时停止，产品断言失败时保留证据。视觉模型只能给限定候选提供弱排序信号，浏览器业务验证仍必需。
-- UI 评测用发布版本回放集合，包含可修复的改版、歧义、无候选、原版、产品错误和一次性环境失败。计算 TP、FP、FN、TN，另报已触发定位漂移中的修复召回率。评测标签由夹具预先定义。
-- 变异得分为 killed / (killed + survived + no_tests)，另外报告超时、异常和跳过。任何 suite 的基准运行失败，整个比较判为无效。
-- GitHub 使用显式仓库与基准分支。稳定分支名从修复内容与基准推导，重试沿用分支和 PR。未知远端差异拒绝覆盖，运行产物保留在本地，只提交定位清单。
+- **代码测试反思图**（[code_agent.py](../src/testpilot/code_agent.py)）：`ast_analysis → test_design → [review interrupt] → script_generation → execute_measure → reflect_and_repair`，满足未达收敛且通过 [assertion_guard.py](../src/testpilot/assertion_guard.py) 时条件边回环至 `execute_measure`（上限 `max_rounds` 防止死循环）；受保护规格测试 `test_spec_*` 失败时直接标记 `suspected_product_bug` 并停止修复。
+- **持久化基线与实时 UI 自愈**（[baseline_store.py](../src/testpilot/baseline_store.py)、[live_ui.py](../src/testpilot/live_ui.py)、[webapp.py](../src/testpilot/webapp.py)）：绿建执行 `capture-baseline` 将元素指纹与 PNG 截图及 SHA-256 存入 SQLite；发版回放仅读取已落盘基线，对丢失控件按 `testid → label → placeholder → role → css` 构造唯一候选，结合 5 通道打分与可选 VLM 投票（受 `MIN_SCORE=0.72` 与 `MIN_MARGIN=0.09` 约束），最后在新浏览器上下文端到端复验 HTTP/UI/真实后端状态。
+- **生产部署与安全治理**：详见 [生产落地与灰度方案](PRODUCTION_ROLLOUT.md)。
 
-## 测试矩阵
+## 验收测试矩阵
 
-| 场景 | 期望 |
-|---|---|
-| 原版命中唯一定位 | 一次通过，无修复 |
-| 标记改名与布局迁移 | 生成修复，业务复验通过 |
-| 原定位同时命中多个元素 | 归为脚本问题，要求人工确认 |
-| 等分候选与实际目标移除 | 无可信修复 |
-| 有候选但订单接口返回错误的业务状态 | 回放不通过，不生成提案 |
-| 确定的产品缺陷 | 稳定复现，保留业务差异 |
-| 一次性 503 | 重新建立上下文后通过，归于环境抖动 |
-| 人工拒绝 | 图结束，跳过生成与执行 |
-| 远端文件出现新内容 | 发布拒绝，避免覆盖 |
-| 重复发布同一修复 | 复用已打开或已关闭的同一 PR |
-
-## 技术边界
-
-运行入口为 CLI 和 MCP。Playwright 分支验证面向仓库中的本地夹具。状态覆盖针对订单样例，报告的样本量和耗时都按本次实际运行记录。模型调用由运行者提供 endpoint、model 和凭据，默认离线流程可完成全套验收。Linux 和 macOS 支持 mutmut，CI 在 Linux 上复现。browser-use 为原文可选项，浏览器驱动统一使用 Playwright。
-
-- [LangGraph 审阅与恢复](https://docs.langchain.com/oss/python/langgraph/interrupts)
-- [Playwright ARIA 快照](https://playwright.dev/python/docs/aria-snapshots)
-- [GitHub 文件内容 API](https://docs.github.com/en/rest/repos/contents)
-- [mutmut](https://github.com/boxed/mutmut)
+| 类别 | 场景 | 期望 |
+|---|---|---|
+| 代码反思 | `pricing_engine.py` / `packaging.utils` 多轮迭代 | 覆盖率逐轮跃升，mutmut 变异得分显著高于手写基线，守卫全通过 |
+| 防作弊 | 对抗 LLM 插入 `@pytest.mark.skip` / `xfail` / 删减断言 / 改写 `test_spec_*` | 守卫拦截，状态 `guard_blocked`，拒绝落盘 |
+| 产品缺陷 | 显式需求规格测试 `test_spec_*` 失败 | 直接归因 `suspected_product_bug`，终止反思，不弱化断言 |
+| 实时 UI 自愈 | `data-testid` 改名、彻底删除（降级 `role`/`label`）、多控件同时迁移改版 | 从持久化基线修复并在新上下文通过全链路+后端状态复验 |
+| UI 负对照 | 等分歧义按钮、目标删除、后端缺陷、改版+后端缺陷并存、瞬时 503 | 零误修（FP=0），准确归类 `script_issue` / `product_defect` / `environment_flake` |
+| 控制面与安全 | Web 看板跨请求批准 LangGraph 中断；请求 `../../etc/passwd` 产物路径 | 恢复执行并更新指标；路径穿越返回 404 |
+| GitHub 发布 | 远端基线冲突 / 重复发布同一修复 | 冲突拒写；重复发布幂等复用已有草稿 PR |

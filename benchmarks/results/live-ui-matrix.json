@@ -1,0 +1,228 @@
+{
+  "browser": "chromium",
+  "healed_controls_by_strategy": {
+    "label": 1,
+    "role": 2,
+    "testid": 6
+  },
+  "matched_labels": 11,
+  "persisted_baselines": 4,
+  "platform": "Darwin",
+  "repair_confusion": {
+    "fn": 0,
+    "fp": 0,
+    "tn": 6,
+    "tp": 5
+  },
+  "repair_precision": 1.0,
+  "repair_recall": 1.0,
+  "rows": [
+    {
+      "actual": {
+        "category": "none",
+        "healed": {},
+        "status": "passed"
+      },
+      "expected": {
+        "category": "none",
+        "healed": {},
+        "status": "passed"
+      },
+      "matched": true,
+      "reason": "initial_pass",
+      "release": "v1_green",
+      "seconds": 0.554
+    },
+    {
+      "actual": {
+        "category": "script_issue",
+        "healed": {
+          "cancel_order_btn": "testid:order-cancel-v2"
+        },
+        "status": "healed"
+      },
+      "expected": {
+        "category": "script_issue",
+        "healed": {
+          "cancel_order_btn": "testid:order-cancel-v2"
+        },
+        "status": "healed"
+      },
+      "matched": true,
+      "reason": "repair_verified",
+      "release": "v2_renamed_testid",
+      "seconds": 0.86
+    },
+    {
+      "actual": {
+        "category": "script_issue",
+        "healed": {
+          "cancel_order_btn": "role:Cancel order"
+        },
+        "status": "healed"
+      },
+      "expected": {
+        "category": "script_issue",
+        "healed": {
+          "cancel_order_btn": "role:Cancel order"
+        },
+        "status": "healed"
+      },
+      "matched": true,
+      "reason": "repair_verified",
+      "release": "v3_removed_testid_role",
+      "seconds": 0.76
+    },
+    {
+      "actual": {
+        "category": "script_issue",
+        "healed": {
+          "apply_coupon_btn": "role:Apply promo",
+          "coupon_input": "label:Promo code"
+        },
+        "status": "healed"
+      },
+      "expected": {
+        "category": "script_issue",
+        "healed": {
+          "apply_coupon_btn": "role:Apply promo",
+          "coupon_input": "label:Promo code"
+        },
+        "status": "healed"
+      },
+      "matched": true,
+      "reason": "repair_verified",
+      "release": "v4_removed_testid_input_label",
+      "seconds": 0.886
+    },
+    {
+      "actual": {
+        "category": "script_issue",
+        "healed": {
+          "cancel_order_btn": "testid:void-order",
+          "shipping_select": "testid:delivery-tier-v2"
+        },
+        "status": "healed"
+      },
+      "expected": {
+        "category": "script_issue",
+        "healed": {
+          "cancel_order_btn": "testid:void-order",
+          "shipping_select": "testid:delivery-tier-v2"
+        },
+        "status": "healed"
+      },
+      "matched": true,
+      "reason": "repair_verified",
+      "release": "v5_relocated_multi",
+      "seconds": 0.961
+    },
+    {
+      "actual": {
+        "category": "script_issue",
+        "healed": {
+          "cancel_order_btn": "testid:cancel-action-v4",
+          "coupon_input": "testid:promo-code-v3",
+          "shipping_select": "testid:shipping-mode-v3"
+        },
+        "status": "healed"
+      },
+      "expected": {
+        "category": "script_issue",
+        "healed": {
+          "cancel_order_btn": "testid:cancel-action-v4",
+          "coupon_input": "testid:promo-code-v3",
+          "shipping_select": "testid:shipping-mode-v3"
+        },
+        "status": "healed"
+      },
+      "matched": true,
+      "reason": "repair_verified",
+      "release": "v6_restyled_multi",
+      "seconds": 1.189
+    },
+    {
+      "actual": {
+        "category": "script_issue",
+        "healed": {},
+        "status": "failed"
+      },
+      "expected": {
+        "category": "script_issue",
+        "healed": {},
+        "status": "failed"
+      },
+      "matched": true,
+      "reason": "ambiguous_candidates:cancel_order_btn",
+      "release": "v7_ambiguous_buttons",
+      "seconds": 0.778
+    },
+    {
+      "actual": {
+        "category": "script_issue",
+        "healed": {},
+        "status": "failed"
+      },
+      "expected": {
+        "category": "script_issue",
+        "healed": {},
+        "status": "failed"
+      },
+      "matched": true,
+      "reason": "below_confidence_threshold:cancel_order_btn",
+      "release": "v8_missing_control",
+      "seconds": 0.516
+    },
+    {
+      "actual": {
+        "category": "product_defect",
+        "healed": {},
+        "status": "failed"
+      },
+      "expected": {
+        "category": "product_defect",
+        "healed": {},
+        "status": "failed"
+      },
+      "matched": true,
+      "reason": "business_mismatch",
+      "release": "v9_product_bug",
+      "seconds": 1.265
+    },
+    {
+      "actual": {
+        "category": "product_defect",
+        "healed": {},
+        "status": "failed"
+      },
+      "expected": {
+        "category": "product_defect",
+        "healed": {},
+        "status": "failed"
+      },
+      "matched": true,
+      "reason": "candidate_business_mismatch",
+      "release": "v9b_drift_product_bug",
+      "seconds": 1.606
+    },
+    {
+      "actual": {
+        "category": "environment_flake",
+        "healed": {},
+        "status": "passed"
+      },
+      "expected": {
+        "category": "environment_flake",
+        "healed": {},
+        "status": "passed"
+      },
+      "matched": true,
+      "reason": "transient_response_cleared",
+      "release": "v10_transient_503",
+      "seconds": 0.685
+    }
+  ],
+  "schema_version": 2,
+  "server_mode": "live_http_fastapi_uvicorn",
+  "total_releases": 11
+}

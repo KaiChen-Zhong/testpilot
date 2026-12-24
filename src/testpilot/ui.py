@@ -186,12 +186,17 @@ def replay_candidates(browser, fixture, root, manifest, expected, raw, model):
     observation = None
     if model and scored:
         try:
-            vote = model.vote(
+            raw_vote = model.vote(
                 root / "baseline.png", [root / "initial" / item["image"] for item in scored], scored
             )
-            observation = {"visual_candidate": vote}
-            if vote is not None and vote < len(scored):
-                scored[vote]["score"] = min(1.0, round(scored[vote]["score"] + 0.03, 5))
+            vote_idx = raw_vote.candidate if hasattr(raw_vote, "candidate") else raw_vote
+            observation = {
+                "visual_candidate": vote_idx,
+                "confidence": getattr(raw_vote, "confidence", None),
+                "reason": getattr(raw_vote, "reason", None),
+            }
+            if vote_idx is not None and 0 <= vote_idx < len(scored):
+                scored[vote_idx]["score"] = min(1.0, round(scored[vote_idx]["score"] + 0.03, 5))
         except ValueError:
             observation = {"visual_review": "unavailable"}
     candidate, reason = choose(scored)

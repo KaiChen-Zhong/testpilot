@@ -1,0 +1,22 @@
+services:
+  testpilot:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      TESTPILOT_MODEL_BASE_URL: ${TESTPILOT_MODEL_BASE_URL:-}
+      TESTPILOT_MODEL_NAME: ${TESTPILOT_MODEL_NAME:-}
+      TESTPILOT_VLM_MODEL_NAME: ${TESTPILOT_VLM_MODEL_NAME:-}
+      TESTPILOT_MODEL_API_KEY: ${TESTPILOT_MODEL_API_KEY:-}
+    volumes:
+      - testpilot_data:/data/.testpilot
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m
+
+volumes:
+  testpilot_data:
