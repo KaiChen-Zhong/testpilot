@@ -1,0 +1,951 @@
+{
+  "live_llm_code_reflection": {
+    "packaging_utils": {
+      "generation_seconds": 170.619,
+      "guard_all_passed": true,
+      "guard_reports": [
+        {
+          "functions": {
+            "test_canonicalize_name_documented_equivalence_classes": {
+              "assertions": 1,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_canonicalize_name_result_is_plain_str": {
+              "assertions": 3,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_canonicalize_name_separator_runs_and_single_char_boundaries": {
+              "assertions": 1,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_canonicalize_name_validate_accepts_valid_boundaries": {
+              "assertions": 1,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_canonicalize_name_validate_is_keyword_only": {
+              "assertions": 0,
+              "raises": 1,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_canonicalize_name_validate_rejects_invalid_names": {
+              "assertions": 1,
+              "raises": 1,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_canonicalize_name_without_validate_allows_nonconforming_names": {
+              "assertions": 1,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_canonicalize_version_accepts_version_objects": {
+              "assertions": 3,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_canonicalize_version_returns_invalid_strings_unaltered": {
+              "assertions": 1,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_canonicalize_version_strip_is_keyword_only": {
+              "assertions": 0,
+              "raises": 1,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_canonicalize_version_strip_trailing_zero_toggle": {
+              "assertions": 3,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_canonicalize_version_strips_trailing_zero_by_default": {
+              "assertions": 1,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_exception_classes_are_distinct_value_errors": {
+              "assertions": 6,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_is_normalized_name_false_for_other_names": {
+              "assertions": 1,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_is_normalized_name_true_for_normalized_names": {
+              "assertions": 1,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_parse_sdist_filename_normalizes_version_string": {
+              "assertions": 2,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_parse_sdist_filename_rejects_bad_extensions": {
+              "assertions": 1,
+              "raises": 1,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_parse_sdist_filename_rejects_empty_project_name": {
+              "assertions": 1,
+              "raises": 1,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_parse_sdist_filename_rejects_invalid_versions": {
+              "assertions": 1,
+              "raises": 1,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_parse_sdist_filename_rejects_missing_dash": {
+              "assertions": 1,
+              "raises": 1,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_parse_sdist_filename_splits_on_last_dash": {
+              "assertions": 2,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_parse_sdist_filename_valid_filenames": {
+              "assertions": 4,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_parse_wheel_filename_basic": {
+              "assertions": 7,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_parse_wheel_filename_build_tag_boundaries": {
+              "assertions": 4,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_parse_wheel_filename_build_tag_with_normalized_name": {
+              "assertions": 4,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_parse_wheel_filename_compressed_tag_set": {
+              "assertions": 4,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_parse_wheel_filename_normalizes_project_name": {
+              "assertions": 4,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_parse_wheel_filename_rejects_bad_project_names": {
+              "assertions": 1,
+              "raises": 1,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_parse_wheel_filename_rejects_invalid_build_tags": {
+              "assertions": 1,
+              "raises": 1,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_parse_wheel_filename_rejects_invalid_tags": {
+              "assertions": 1,
+              "raises": 1,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_parse_wheel_filename_rejects_invalid_versions": {
+              "assertions": 1,
+              "raises": 1,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_parse_wheel_filename_rejects_missing_whl_extension": {
+              "assertions": 1,
+              "raises": 1,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_parse_wheel_filename_rejects_wrong_number_of_dashes": {
+              "assertions": 1,
+              "raises": 1,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_parse_wheel_filename_sorted_tags_pass_validate_order": {
+              "assertions": 4,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_parse_wheel_filename_unsorted_tags_allowed_by_default": {
+              "assertions": 4,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_parse_wheel_filename_unsorted_tags_rejected_when_validate_order": {
+              "assertions": 1,
+              "raises": 1,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_parse_wheel_filename_validate_order_is_keyword_only": {
+              "assertions": 0,
+              "raises": 1,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            }
+          },
+          "passed": true,
+          "test_count": 37,
+          "total_assertions": 89,
+          "violations": []
+        }
+      ],
+      "isolated_coverage_and_mutation": {
+        "branch": {
+          "hit": 24,
+          "rate": 1.0,
+          "total": 24
+        },
+        "line": {
+          "hit": 83,
+          "rate": 0.9881,
+          "total": 84
+        },
+        "mutation": {
+          "check_was_interrupted_by_user": 0,
+          "denominator": 137,
+          "killed": 129,
+          "no_tests": 0,
+          "score": 0.9416,
+          "segfault": 0,
+          "skipped": 0,
+          "survived": 8,
+          "suspicious": 0,
+          "timeout": 2,
+          "total": 139
+        },
+        "runtime_seconds": 17.302
+      },
+      "iterations": [
+        {
+          "branch_rate": 1.0,
+          "covered_branches": 24,
+          "covered_lines": 83,
+          "failure_count": 0,
+          "iteration": 1,
+          "line_rate": 0.9881,
+          "num_branches": 24,
+          "num_statements": 84,
+          "passed": true,
+          "passed_count": 126,
+          "uncovered_count": 0
+        }
+      ],
+      "module_name": "packaging.utils",
+      "remaining_failures": 0,
+      "remaining_uncovered": 0,
+      "status": "completed",
+      "target": "packaging/utils.py",
+      "telemetry": {
+        "calls": 2,
+        "completion_tokens": 35081,
+        "estimated_cost_usd": 0.023276,
+        "image_tokens": 0,
+        "model": "deepseek-v4.1-flash-1214",
+        "prompt_tokens": 14854,
+        "reasoning_tokens": 30543,
+        "schema_retries": 0,
+        "total_latency_ms": 170206.89,
+        "total_tokens": 49935,
+        "vlm_model": "deepseek-v4.1-flash-1214"
+      }
+    },
+    "pricing_engine": {
+      "generation_seconds": 179.615,
+      "guard_all_passed": true,
+      "guard_reports": [
+        {
+          "functions": {
+            "test_apply_coupons_caps_discount_at_max_discount": {
+              "assertions": 1,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_apply_coupons_caps_discount_at_remaining_subtotal": {
+              "assertions": 1,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_apply_coupons_empty_list_returns_zero": {
+              "assertions": 1,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_apply_coupons_fixed_discount": {
+              "assertions": 2,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_apply_coupons_min_subtotal_exact_boundary_ok": {
+              "assertions": 1,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_apply_coupons_percent_boundary_max_50_allowed": {
+              "assertions": 2,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_apply_coupons_percent_discount": {
+              "assertions": 2,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_apply_coupons_rejections": {
+              "assertions": 0,
+              "raises": 1,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_apply_coupons_rounds_half_up": {
+              "assertions": 1,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_apply_coupons_two_stackable_coupons": {
+              "assertions": 2,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_apply_coupons_vip_only_allowed_for_vip": {
+              "assertions": 2,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_bulk_discount_rate_boundaries": {
+              "assertions": 2,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_calculate_order_total_basic_zero_tax_region": {
+              "assertions": 1,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_calculate_order_total_bulk_discount_below_shipping_cutoff": {
+              "assertions": 3,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_calculate_order_total_combined_bulk_coupon_tax": {
+              "assertions": 8,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_calculate_order_total_empty_items": {
+              "assertions": 0,
+              "raises": 1,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_calculate_order_total_free_shipping_boundary_exact": {
+              "assertions": 3,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_calculate_order_total_propagates_item_validation": {
+              "assertions": 0,
+              "raises": 1,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_calculate_order_total_tax_rounding_half_up": {
+              "assertions": 2,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_calculate_order_total_unknown_region": {
+              "assertions": 0,
+              "raises": 1,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_calculate_order_total_vip_free_shipping_and_bulk": {
+              "assertions": 4,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_calculate_refund_already_fully_refunded": {
+              "assertions": 0,
+              "raises": 1,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_calculate_refund_confirmed_no_restocking_fee": {
+              "assertions": 4,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_calculate_refund_delivered_after_7_days_charges_10_percent": {
+              "assertions": 5,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_calculate_refund_delivered_window_boundary_30_allowed": {
+              "assertions": 1,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_calculate_refund_delivered_window_expired_31": {
+              "assertions": 0,
+              "raises": 1,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_calculate_refund_delivered_within_7_days_no_fee": {
+              "assertions": 2,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_calculate_refund_exact_remaining_marks_fully_refunded": {
+              "assertions": 1,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_calculate_refund_exceeds_remaining": {
+              "assertions": 0,
+              "raises": 1,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_calculate_refund_rejects_unknown_status": {
+              "assertions": 0,
+              "raises": 1,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_calculate_refund_restocking_fee_rounds_half_up": {
+              "assertions": 2,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_calculate_refund_shipped_no_restocking_fee": {
+              "assertions": 2,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_calculate_refund_validates_amounts": {
+              "assertions": 0,
+              "raises": 1,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_transition_order_state_confirmed_requires_payment_verified": {
+              "assertions": 0,
+              "raises": 1,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_transition_order_state_invalid_paths": {
+              "assertions": 0,
+              "raises": 1,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_transition_order_state_shipped_requires_tracking": {
+              "assertions": 0,
+              "raises": 1,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_transition_order_state_terminal_self_loop_is_idempotent": {
+              "assertions": 1,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_transition_order_state_unknown_states": {
+              "assertions": 0,
+              "raises": 1,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_transition_order_state_valid": {
+              "assertions": 1,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_validate_item_accepts_valid_items": {
+              "assertions": 3,
+              "raises": 0,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_validate_item_rejects_bad_business_values": {
+              "assertions": 0,
+              "raises": 1,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_validate_item_rejects_non_int_price": {
+              "assertions": 0,
+              "raises": 1,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            },
+            "test_validate_item_rejects_non_int_quantity": {
+              "assertions": 0,
+              "raises": 1,
+              "skip_or_xfail": false,
+              "tautologies": 0
+            }
+          },
+          "passed": true,
+          "test_count": 43,
+          "total_assertions": 76,
+          "violations": []
+        }
+      ],
+      "isolated_coverage_and_mutation": {
+        "branch": {
+          "hit": 76,
+          "rate": 1.0,
+          "total": 76
+        },
+        "line": {
+          "hit": 139,
+          "rate": 1.0,
+          "total": 139
+        },
+        "mutation": {
+          "check_was_interrupted_by_user": 0,
+          "denominator": 355,
+          "killed": 264,
+          "no_tests": 0,
+          "score": 0.7437,
+          "segfault": 0,
+          "skipped": 0,
+          "survived": 91,
+          "suspicious": 0,
+          "timeout": 0,
+          "total": 355
+        },
+        "runtime_seconds": 4.588
+      },
+      "iterations": [
+        {
+          "branch_rate": 1.0,
+          "covered_branches": 76,
+          "covered_lines": 139,
+          "failure_count": 0,
+          "iteration": 1,
+          "line_rate": 1.0,
+          "num_branches": 76,
+          "num_statements": 139,
+          "passed": true,
+          "passed_count": 112,
+          "uncovered_count": 0
+        }
+      ],
+      "module_name": "testpilot.pricing_engine",
+      "remaining_failures": 0,
+      "remaining_uncovered": 0,
+      "status": "completed",
+      "target": "testpilot/pricing_engine.py",
+      "telemetry": {
+        "calls": 3,
+        "completion_tokens": 42284,
+        "estimated_cost_usd": 0.028199,
+        "image_tokens": 0,
+        "model": "deepseek-v4.1-flash-1214",
+        "prompt_tokens": 18856,
+        "reasoning_tokens": 29731,
+        "schema_retries": 1,
+        "total_latency_ms": 179217.481,
+        "total_tokens": 61140,
+        "vlm_model": "deepseek-v4.1-flash-1214"
+      }
+    }
+  },
+  "live_vlm_ui_ablation": {
+    "false_positives": 0,
+    "matched_expected": 7,
+    "rows": [
+      {
+        "expected": {
+          "category": "script_issue",
+          "expect_repair": true,
+          "status": "healed"
+        },
+        "heuristic_only": {
+          "category": "script_issue",
+          "reason": "repair_verified",
+          "repair_generated": true,
+          "scores": {
+            "cancel_order_btn": 1.0
+          },
+          "status": "healed"
+        },
+        "heuristic_plus_live_vlm": {
+          "category": "script_issue",
+          "reason": "repair_verified",
+          "repair_generated": true,
+          "scores": {
+            "cancel_order_btn": 1.0
+          },
+          "status": "healed",
+          "vlm_observations": {
+            "cancel_order_btn": {
+              "candidate": 1,
+              "confidence": 0.99,
+              "reason": "Candidate 1 matches the baseline 'Cancel order' button in label, maroon styling, and semantics."
+            }
+          }
+        },
+        "release": "v2_renamed_testid",
+        "vlm_matched_expected": true
+      },
+      {
+        "expected": {
+          "category": "script_issue",
+          "expect_repair": true,
+          "status": "healed"
+        },
+        "heuristic_only": {
+          "category": "script_issue",
+          "reason": "repair_verified",
+          "repair_generated": true,
+          "scores": {
+            "cancel_order_btn": 1.0
+          },
+          "status": "healed"
+        },
+        "heuristic_plus_live_vlm": {
+          "category": "script_issue",
+          "reason": "repair_verified",
+          "repair_generated": true,
+          "scores": {
+            "cancel_order_btn": 1.0
+          },
+          "status": "healed",
+          "vlm_observations": {
+            "cancel_order_btn": {
+              "candidate": 1,
+              "confidence": 0.99,
+              "reason": "Candidate 1 is the same 'Cancel order' button with matching label, color, and semantics."
+            }
+          }
+        },
+        "release": "v3_removed_testid_role",
+        "vlm_matched_expected": true
+      },
+      {
+        "expected": {
+          "category": "script_issue",
+          "expect_repair": true,
+          "status": "healed"
+        },
+        "heuristic_only": {
+          "category": "script_issue",
+          "reason": "repair_verified",
+          "repair_generated": true,
+          "scores": {
+            "apply_coupon_btn": 1.0,
+            "coupon_input": 1.0
+          },
+          "status": "healed"
+        },
+        "heuristic_plus_live_vlm": {
+          "category": "script_issue",
+          "reason": "repair_verified",
+          "repair_generated": true,
+          "scores": {
+            "apply_coupon_btn": 1.0,
+            "coupon_input": 1.0
+          },
+          "status": "healed",
+          "vlm_observations": {
+            "apply_coupon_btn": {
+              "candidate": 0,
+              "confidence": 0.98,
+              "reason": "Candidate 0 matches the baseline 'Apply promo' button in label, role, styling, and position."
+            },
+            "coupon_input": {
+              "candidate": 0,
+              "confidence": 0.99,
+              "reason": "Candidate 0 matches the baseline textbox with placeholder 'Enter promo code', while candidate 1 is a different 'Search SKU' field."
+            }
+          }
+        },
+        "release": "v4_removed_testid_input_label",
+        "vlm_matched_expected": true
+      },
+      {
+        "expected": {
+          "category": "script_issue",
+          "expect_repair": true,
+          "status": "healed"
+        },
+        "heuristic_only": {
+          "category": "script_issue",
+          "reason": "repair_verified",
+          "repair_generated": true,
+          "scores": {
+            "cancel_order_btn": 0.84904,
+            "shipping_select": 0.9568
+          },
+          "status": "healed"
+        },
+        "heuristic_plus_live_vlm": {
+          "category": "script_issue",
+          "reason": "repair_verified",
+          "repair_generated": true,
+          "scores": {
+            "cancel_order_btn": 0.97504,
+            "shipping_select": 1.0
+          },
+          "status": "healed",
+          "vlm_observations": {
+            "cancel_order_btn": {
+              "candidate": 1,
+              "confidence": 0.9,
+              "reason": "Candidate 1 is the 'Cancel this order' button in the order actions region, matching the baseline 'Cancel order' control; candidates 0 and 2 are unrelated promo/edit controls."
+            },
+            "shipping_select": {
+              "candidate": 0,
+              "confidence": 0.98,
+              "reason": "Candidate 0 is the same shipping method select combobox displaying 'Standard ($12)' with matching dropdown chevron, ARIA role/options, and location."
+            }
+          }
+        },
+        "release": "v5_relocated_multi",
+        "vlm_matched_expected": true
+      },
+      {
+        "expected": {
+          "category": "script_issue",
+          "expect_repair": false,
+          "status": "failed"
+        },
+        "heuristic_only": {
+          "category": "script_issue",
+          "reason": "ambiguous_candidates:cancel_order_btn",
+          "repair_generated": false,
+          "scores": {},
+          "status": "failed"
+        },
+        "heuristic_plus_live_vlm": {
+          "category": "script_issue",
+          "reason": "ambiguous_candidates:cancel_order_btn",
+          "repair_generated": false,
+          "scores": {},
+          "status": "failed",
+          "vlm_observations": {
+            "cancel_order_btn": {
+              "candidate": 1,
+              "confidence": 0.95,
+              "reason": "Matches the maroon 'Cancel order' baseline button exactly in label, styling, and dimensions, with the highest pixel and location similarity."
+            }
+          }
+        },
+        "release": "v7_ambiguous_buttons",
+        "vlm_matched_expected": true
+      },
+      {
+        "expected": {
+          "category": "script_issue",
+          "expect_repair": false,
+          "status": "failed"
+        },
+        "heuristic_only": {
+          "category": "script_issue",
+          "reason": "below_confidence_threshold:cancel_order_btn",
+          "repair_generated": false,
+          "scores": {},
+          "status": "failed"
+        },
+        "heuristic_plus_live_vlm": {
+          "category": "script_issue",
+          "reason": "below_confidence_threshold:cancel_order_btn",
+          "repair_generated": false,
+          "scores": {},
+          "status": "failed",
+          "vlm_observations": {
+            "cancel_order_btn": {
+              "candidate": null,
+              "confidence": 0.9,
+              "reason": "Baseline is a 'Cancel order' button; candidates are 'Apply promo' and 'Cancel editing', neither semantically equivalent."
+            }
+          }
+        },
+        "release": "v8_missing_control",
+        "vlm_matched_expected": true
+      },
+      {
+        "expected": {
+          "category": "product_defect",
+          "expect_repair": false,
+          "status": "failed"
+        },
+        "heuristic_only": {
+          "category": "product_defect",
+          "reason": "candidate_business_mismatch",
+          "repair_generated": false,
+          "scores": {},
+          "status": "failed"
+        },
+        "heuristic_plus_live_vlm": {
+          "category": "product_defect",
+          "reason": "candidate_business_mismatch",
+          "repair_generated": false,
+          "scores": {},
+          "status": "failed",
+          "vlm_observations": {
+            "cancel_order_btn": {
+              "candidate": 1,
+              "confidence": 1.0,
+              "reason": "Candidate 1 is a 'Cancel order' button matching the baseline label, styling, and semantics."
+            }
+          }
+        },
+        "release": "v9b_drift_product_bug",
+        "vlm_matched_expected": true
+      }
+    ],
+    "telemetry": {
+      "calls": 9,
+      "completion_tokens": 1622,
+      "estimated_cost_usd": 0.002995,
+      "image_tokens": 6399,
+      "model": "deepseek-v4.1-flash-1214",
+      "prompt_tokens": 13472,
+      "reasoning_tokens": 1191,
+      "schema_retries": 0,
+      "total_latency_ms": 14662.85,
+      "total_tokens": 15094,
+      "vlm_model": "deepseek-v4.1-flash-1214"
+    },
+    "total_scenarios": 7
+  },
+  "mode": "live_cloud_api",
+  "model": "deepseek-v4.1-flash-1214",
+  "natural_language_order_workflow": {
+    "contract_exact_match": true,
+    "elapsed_seconds": 7.565,
+    "extracted_contract": {
+      "cancel_clause": "ORD-CANCEL",
+      "cancel_from": [
+        "confirmed"
+      ],
+      "cancelled_is_idempotent": true,
+      "max_quantity": 10,
+      "min_quantity": 1,
+      "quantity_clause": "ORD-QTY",
+      "title": "订单确认和取消"
+    },
+    "generated_cases": 12,
+    "input_file": "examples/order.md",
+    "model_observation": {
+      "agrees_with_rule": true,
+      "confidence": 0.99,
+      "reason": "Candidate 0 is the identical 'Cancel order' button with matching maroon styling and order actions placement, while Candidate 1 is a different 'Cancel editing' action.",
+      "triage": {
+        "category": "script_issue",
+        "evidence_ids": [
+          "initial",
+          "verification"
+        ],
+        "reason": "Initial run failed with locator_missing for 'cancel-order'; repaired locator 'order-cancel-v2' passed with API, UI, and server state all 'cancelled' matching expected, indicating a test-script locator issue rather than a product defect or flake."
+      },
+      "visual_candidate": 0
+    },
+    "status": "completed",
+    "telemetry": {
+      "calls": 3,
+      "completion_tokens": 685,
+      "estimated_cost_usd": 0.000731,
+      "image_tokens": 588,
+      "model": "deepseek-v4.1-flash-1214",
+      "prompt_tokens": 2127,
+      "reasoning_tokens": 473,
+      "schema_retries": 0,
+      "total_latency_ms": 6302.762,
+      "total_tokens": 2812,
+      "vlm_model": "deepseek-v4.1-flash-1214"
+    },
+    "ui_category": "script_issue",
+    "ui_healed_locator": "order-cancel-v2",
+    "ui_status": "healed",
+    "unit_passed": true
+  },
+  "provider": "aliyun_bailian_compatible_mode",
+  "recorded_at_utc": "2026-12-25T01:15:37.259704+00:00",
+  "schema_version": 2,
+  "tools": {
+    "coverage": "7.18.0",
+    "mutmut": "3.10.0",
+    "packaging": "26.4",
+    "pytest": "9.2.0"
+  },
+  "vlm_model": "deepseek-v4.1-flash-1214"
+}

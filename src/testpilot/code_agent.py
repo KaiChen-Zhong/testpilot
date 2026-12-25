@@ -954,22 +954,69 @@ def _execute_suite_with_coverage(
     }
 
 
-def _merge_additional_tests(current_code: str, additional_code: str) -> str:
-    """Safely append new LLM-proposed test functions without clobbering existing tests."""
-    cleaned = additional_code.strip()
+def _strip_code_fences(source: str) -> str:
+    cleaned = source.strip()
+    if cleaned.startswith("```"):
+        lines = cleaned.splitlines()
+        if lines and lines[0].startswith("```"):
+            lines = lines[1:]
+        if lines and lines[-1].strip() == "```":
+            lines = lines[:-1]
+        cleaned = "\n".join(lines).strip()
+    return cleaned
+
+
+def _merge_additional_tests(
+    current_code: str, additional_code: str, *, replace_names: set[str] | None = None
+) -> str:
+    """Safely merge LLM-proposed tests via AST, replacing only failing functions if provided."""
+    cleaned = _strip_code_fences(additional_code)
     if not cleaned:
         return current_code
-    # Remove duplicate leading imports if already present
-    existing_lines = set(current_code.splitlines())
-    filtered: list[str] = []
-    for line in cleaned.splitlines():
-        if (line.startswith("import ") or line.startswith("from ")) and line in existing_lines:
-            continue
-        filtered.append(line)
-    suffix = "\n".join(filtered).strip()
-    if not suffix:
+    try:
+        add_tree = ast.parse(cleaned)
+        cur_tree = ast.parse(current_code)
+    except SyntaxError:
+        return current_code.rstrip() + "\n\n\n" + cleaned + "\n"
+
+    replaceable = replace_names or set()
+    cur_import_dumps = {
+        ast.dump(n, include_attributes=False)
+        for n in cur_tree.body
+        if isinstance(n, (ast.Import, ast.ImportFrom))
+    }
+    replacements: dict[str, str] = {}
+    new_imports: list[str] = []
+    new_defs: list[str] = []
+
+    cur_def_names = {
+        n.name for n in cur_tree.body if isinstance(n, (ast.FunctionDef, ast.ClassDef))
+    }
+    for node in add_tree.body:
+        if isinstance(node, (ast.Import, ast.ImportFrom)):
+            if ast.dump(node, include_attributes=False) not in cur_import_dumps:
+                new_imports.append(ast.unparse(node))
+        elif isinstance(node, (ast.FunctionDef, ast.ClassDef)):
+            seg = ast.get_source_segment(cleaned, node) or ast.unparse(node)
+            if node.name in cur_def_names and node.name in replaceable:
+                replacements[node.name] = seg
+            elif node.name not in cur_def_names:
+                new_defs.append(seg)
+        else:
+            seg = ast.get_source_segment(cleaned, node) or ast.unparse(node)
+            new_defs.append(seg)
+
+    if not replacements and not new_defs:
         return current_code
-    return current_code.rstrip() + "\n\n\n" + suffix + "\n"
+
+    rebuilt_parts: list[str] = list(new_imports)
+    for node in cur_tree.body:
+        if isinstance(node, (ast.FunctionDef, ast.ClassDef)) and node.name in replacements:
+            rebuilt_parts.append(replacements[node.name])
+        else:
+            rebuilt_parts.append(ast.get_source_segment(current_code, node) or ast.unparse(node))
+    rebuilt_parts.extend(new_defs)
+    return "\n\n\n".join(part.strip() for part in rebuilt_parts if part.strip()) + "\n"
 
 
 def build_code_agent_graph(checkpointer=None, *, root: Path, model: ModelClient | None = None):
@@ -1023,7 +1070,7 @@ def build_code_agent_graph(checkpointer=None, *, root: Path, model: ModelClient 
 
         if model is not None:
             plan = model.generate_code_tests(spec.model_dump(), source_text)
-            candidate_code = plan.test_code
+            candidate_code = _strip_code_fences(plan.test_code)
             if spec_test_code.strip():
                 candidate_code = _merge_additional_tests(candidate_code, spec_test_code)
             guard = check_assertion_guard(candidate_code)
@@ -1174,15 +1221,18 @@ def build_code_agent_graph(checkpointer=None, *, root: Path, model: ModelClient 
                     reflection_action="end",
                     llm_telemetry=model.snapshot_telemetry(),
                 )
-            # Merge new tests unless the proposal re-emits all prior passing tests
-            re_emits_all = passed_tests and all(
-                f"def {name}(" in decision.additional_test_code for name in passed_tests
+            proposed_code = _strip_code_fences(decision.additional_test_code)
+            base_passing = list(dict.fromkeys(name.split("[", 1)[0] for name in passed_tests))
+            failing_bases = {f["test"].split("[", 1)[0] for f in failures}
+            # Replace full file if proposal re-emits all prior passing test functions/methods
+            re_emits_all = bool(base_passing) and all(
+                f"def {name}(" in proposed_code for name in base_passing
             )
             if re_emits_all:
-                candidate_code = decision.additional_test_code
+                candidate_code = proposed_code
             else:
                 candidate_code = _merge_additional_tests(
-                    current_code, decision.additional_test_code
+                    current_code, proposed_code, replace_names=failing_bases
                 )
             guard = check_assertion_guard(
                 candidate_code,

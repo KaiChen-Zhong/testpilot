@@ -63,6 +63,8 @@ class ModelClient:
             "schema_retries": 0,
             "prompt_tokens": 0,
             "completion_tokens": 0,
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
             "total_tokens": 0,
             "total_latency_ms": 0.0,
             "estimated_cost_usd": 0.0,
@@ -93,9 +95,15 @@ class ModelClient:
         prompt_t = int(usage.get("prompt_tokens", 0) or 0)
         comp_t = int(usage.get("completion_tokens", 0) or 0)
         total_t = int(usage.get("total_tokens", prompt_t + comp_t) or (prompt_t + comp_t))
+        prompt_details = usage.get("prompt_tokens_details") or {}
+        comp_details = usage.get("completion_tokens_details") or {}
+        reasoning_t = int(comp_details.get("reasoning_tokens", 0) or 0)
+        image_t = int(prompt_details.get("image_tokens", 0) or 0)
         self.telemetry["calls"] += 1
         self.telemetry["prompt_tokens"] += prompt_t
         self.telemetry["completion_tokens"] += comp_t
+        self.telemetry["reasoning_tokens"] += reasoning_t
+        self.telemetry["image_tokens"] += image_t
         self.telemetry["total_tokens"] += total_t
         self.telemetry["total_latency_ms"] = round(
             self.telemetry["total_latency_ms"] + elapsed_ms, 3
@@ -145,12 +153,19 @@ class ModelClient:
                         "messages": messages,
                         "response_format": {"type": "json_object"},
                     },
-                    timeout=45,
+                    timeout=180,
                 )
                 response.raise_for_status()
                 body = response.json()
                 self._record_usage(body, (time.monotonic() - started) * 1000.0)
-                raw_content = body["choices"][0]["message"]["content"]
+                raw_content = (body["choices"][0]["message"].get("content") or "").strip()
+                if raw_content.startswith("```"):
+                    lines = raw_content.splitlines()
+                    if lines and lines[0].startswith("```"):
+                        lines = lines[1:]
+                    if lines and lines[-1].strip() == "```":
+                        lines = lines[:-1]
+                    raw_content = "\n".join(lines).strip()
                 return schema.model_validate_json(raw_content)
             except httpx.HTTPError as exc:
                 last_err = exc
@@ -200,12 +215,15 @@ class ModelClient:
         )
 
     def generate_code_tests(self, module_spec: dict, source_code: str) -> GeneratedTestPlan:
+        mod_name = module_spec.get("module_name", "")
         return self.complete(
             GeneratedTestPlan,
-            "Generate a standalone pytest test file covering equivalence classes, boundaries, "
-            "state transitions, and exception paths for the Python module. Do not use subprocess, "
-            "network, or file writes.",
-            {"spec": module_spec, "source": source_code[:12000]},
+            f"Generate a standalone pytest test file importing directly from `{mod_name}` "
+            "covering equivalence classes, numeric/string boundaries, state transitions, "
+            "and exception paths. Every test_* function must have meaningful assertions or "
+            "pytest.raises. Never use skip/xfail, assert True, subprocess, network, or "
+            "file writes.",
+            {"spec": module_spec, "source": source_code[:14000]},
         )
 
     def reflect_on_tests(
@@ -220,11 +238,14 @@ class ModelClient:
             ReflectionDecision,
             "Analyze pytest failures and uncovered branches. If a failure violates an explicit "
             "spec clause, classify as suspected_product_bug and DO NOT weaken assertions. "
-            "Otherwise provide additional pytest functions to fix test code errors or cover "
-            "uncovered branches.",
+            "Otherwise: if there are test_code_error failures, return the FULL corrected test "
+            "file preserving all previously passing test_* functions; if all tests pass and "
+            "uncovered_branches remain, return new test_* functions (with distinct names) that "
+            "specifically cover those missing branches and kill boundary mutants. Never use "
+            "pytest.mark.skip/xfail, assert True, or delete passing tests.",
             {
-                "source": source_code[:10000],
-                "current_tests": current_tests[:8000],
+                "source": source_code[:12000],
+                "current_tests": current_tests[:10000],
                 "failures": failures,
                 "uncovered_branches": uncovered_branches,
                 "spec_clauses": spec_clauses,

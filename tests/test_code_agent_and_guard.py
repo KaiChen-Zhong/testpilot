@@ -75,6 +75,16 @@ def test_assertion_guard_blocks_unsafe_and_weakened_tests():
     assert not g4.passed
     assert any("modified_protected_spec_test" in v for v in g4.violations)
 
+    # Class-based pytest suites (class Test*:) and parametrized JUnit names are supported
+    cls_suite = "class TestPricing:\n    def test_discount(self):\n        assert 10 > 5\n"
+    g5 = check_assertion_guard(
+        cls_suite,
+        previous_source=cls_suite,
+        previously_passing=["test_discount[case-1]"],
+    )
+    assert g5.passed
+    assert g5.test_count == 1
+
 
 def test_code_agent_cyclic_reflection_improves_coverage(tmp_path):
     report = start_code_run(tmp_path, PRICING, module_name="testpilot.pricing_engine", max_rounds=3)

@@ -81,33 +81,45 @@ def _calls_skip_or_xfail(func_node: ast.FunctionDef) -> bool:
     return False
 
 
+def _strip_param_suffix(test_name: str) -> str:
+    return test_name.split("[", 1)[0]
+
+
 def summarize_test_source(source: str) -> dict[str, TestFunctionSummary]:
     tree = ast.parse(source)
     summaries: dict[str, TestFunctionSummary] = {}
+
+    def _record_func(node: ast.FunctionDef, qualname: str) -> None:
+        assert_count = 0
+        raises_count = 0
+        tautologies = 0
+        has_skip = any(
+            _is_skip_or_xfail_decorator(dec) for dec in node.decorator_list
+        ) or _calls_skip_or_xfail(node)
+        for sub in ast.walk(node):
+            if isinstance(sub, ast.Assert):
+                if _is_tautology(sub.test):
+                    tautologies += 1
+                else:
+                    assert_count += 1
+            elif _is_pytest_raises(sub):
+                raises_count += 1
+        summaries[qualname] = TestFunctionSummary(
+            name=qualname,
+            assertion_count=assert_count,
+            raises_count=raises_count,
+            tautology_count=tautologies,
+            has_skip_or_xfail=has_skip,
+            ast_dump=ast.dump(node, include_attributes=False),
+        )
+
     for node in tree.body:
         if isinstance(node, ast.FunctionDef) and node.name.startswith("test_"):
-            assert_count = 0
-            raises_count = 0
-            tautologies = 0
-            has_skip = any(
-                _is_skip_or_xfail_decorator(dec) for dec in node.decorator_list
-            ) or _calls_skip_or_xfail(node)
-            for sub in ast.walk(node):
-                if isinstance(sub, ast.Assert):
-                    if _is_tautology(sub.test):
-                        tautologies += 1
-                    else:
-                        assert_count += 1
-                elif _is_pytest_raises(sub):
-                    raises_count += 1
-            summaries[node.name] = TestFunctionSummary(
-                name=node.name,
-                assertion_count=assert_count,
-                raises_count=raises_count,
-                tautology_count=tautologies,
-                has_skip_or_xfail=has_skip,
-                ast_dump=ast.dump(node, include_attributes=False),
-            )
+            _record_func(node, node.name)
+        elif isinstance(node, ast.ClassDef) and node.name.startswith("Test"):
+            for member in node.body:
+                if isinstance(member, ast.FunctionDef) and member.name.startswith("test_"):
+                    _record_func(member, f"{node.name}.{member.name}")
     return summaries
 
 
@@ -145,17 +157,29 @@ def check_assertion_guard(
         prev_total = sum(item.assertion_count + item.raises_count for item in previous.values())
         if total_assertions < prev_total:
             violations.append(f"assertion_count_decreased: {prev_total} -> {total_assertions}")
-        for passing_name in previously_passing or []:
-            if passing_name in previous and passing_name not in current:
-                violations.append(f"deleted_passing_test: {passing_name}")
-            elif passing_name in previous and passing_name in current:
-                prev_m = (
-                    previous[passing_name].assertion_count + previous[passing_name].raises_count
-                )
-                curr_m = current[passing_name].assertion_count + current[passing_name].raises_count
+        normalized_passing = list(
+            dict.fromkeys(_strip_param_suffix(name) for name in (previously_passing or []))
+        )
+        # Match either exact function name or Class.method suffix from JUnit
+        for passing_name in normalized_passing:
+            matched_key = None
+            if passing_name in previous:
+                matched_key = passing_name
+            else:
+                for key in previous:
+                    if key.endswith(f".{passing_name}"):
+                        matched_key = key
+                        break
+            if matched_key is None:
+                continue
+            if matched_key not in current:
+                violations.append(f"deleted_passing_test: {matched_key}")
+            else:
+                prev_m = previous[matched_key].assertion_count + previous[matched_key].raises_count
+                curr_m = current[matched_key].assertion_count + current[matched_key].raises_count
                 if curr_m < prev_m:
                     violations.append(
-                        f"weakened_passing_test: {passing_name} ({prev_m} -> {curr_m})"
+                        f"weakened_passing_test: {matched_key} ({prev_m} -> {curr_m})"
                     )
         for name, prev_info in previous.items():
             if any(name.startswith(prefix) for prefix in protected_prefixes):

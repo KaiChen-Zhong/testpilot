@@ -34,20 +34,23 @@ flowchart LR
 
 完整数据与原始产物见 [实验报告](benchmarks/REPORT.md) 与 [原始结果目录](benchmarks/results/)。
 
-### 1. 代码生成与变异测试（`coverage.py` + `mutmut`）
+### 1. 代码生成与变异测试（`coverage.py` + `mutmut`｜含真实云端 `deepseek-v4.1-flash-1214` 实测）
 
-| 被测目标 | 类型 | 套件 | 语句覆盖 | 分支覆盖 | mutmut 杀死 | 变异得分 |
-|---|---|---|---:|---:|---:|---:|
-| `pricing_engine.py`（239 LOC） | 多规则定价/优惠券/税费/状态机/退款 | 手写基线 | 87.05% | 76.32% | 185/355 | 52.11% |
-| `pricing_engine.py`（239 LOC） | 同上（Round 1→2 分支 47.4%→98.7%） | **TestPilot 生成** | **99.28%** | **98.68%** | **246/355** | **69.30%** |
-| `packaging.utils` v26.4（372 LOC） | **真实 PyPA 开源库**（PEP 427/503） | 手写基线 | 80.95% | 79.17% | 92/137 | 67.15% |
-| `packaging.utils` v26.4（372 LOC） | 同上（Round 1→2 分支 75.0%→100%） | **TestPilot 生成** | **97.62%** | **100.00%** | **109/137** | **79.56%** |
-| `order_rules.py`（17 LOC） | 兼容合同样例 | 手写 vs 生成 | 91.7%→100% | 87.5%→100% | 43/57→57/57 | 75.4%→100% |
+| 被测目标 | 套件模式 | 语句覆盖 | 分支覆盖 | mutmut 杀死 | 变异得分 | 云端 Token / 成本 |
+|---|---|---:|---:|---:|---:|---:|
+| `pricing_engine.py`（239 LOC） | 手写工程师基线 | 87.05% | 76.32% | 185/355 | 52.11% | 0 |
+| `pricing_engine.py`（239 LOC） | TestPilot 离线 AST + 反思 | 99.28% | 98.68% | 246/355 | 69.30% | 0 |
+| `pricing_engine.py`（239 LOC） | **TestPilot + 云端 `deepseek-v4.1-flash-1214`** | **100.00%** | **100.00%** | **264/355** | **74.37%** | 61,140 tok / \$0.028 |
+| `packaging.utils` v26.4（372 LOC） | 手写基线（真实 PyPA 开源库） | 80.95% | 79.17% | 92/137 | 67.15% | 0 |
+| `packaging.utils` v26.4（372 LOC） | TestPilot 离线 AST + 反思 | 97.62% | 100.00% | 109/137 | 79.56% | 0 |
+| `packaging.utils` v26.4（372 LOC） | **TestPilot + 云端 `deepseek-v4.1-flash-1214`** | **98.81%** | **100.00%** | **129/137** | **94.16%** | 49,935 tok / \$0.023 |
+| `order_rules.py`（17 LOC） | 兼容合同样例（手写 vs 生成） | 91.7%→100% | 87.5%→100% | 43/57→57/57 | 75.4%→100% | 0 |
 
-### 2. 实时 HTTP 多控件 UI 自愈、LLM/VLM 协议与反向评测
+### 2. 实时 HTTP 多控件 UI 自愈、真实云端原生 VLM 消融与反向评测
 
 - **真实 FastAPI 订单结算 Web 应用（11 个发版场景）**：基于 SQLite 持久化绿建基线，**11/11** 符合预期标签，**TP=5, FP=0, FN=0, TN=6**（Precision/Recall 均 100%）；覆盖 `data-testid` 彻底移除后自动降级至 `role+name` 与 `label`、多控件并发改版，以及歧义/缺失/改版叠加后端缺陷零误修。
-- **LLM/VLM 协议与防作弊门禁（`local-http` 真实 TCP 验证）**：畸形 JSON 触发 `schema_retries=1` 自动恢复；对抗模型试图注入 `@pytest.mark.xfail` 被守卫拦截（`guard_blocked`）；`v5_relocated_multi` 叠加 VLM 重排使目标得分由 **0.849 → 0.978**，且开启 VLM 时仍不掩盖真实后端缺陷（`v9b_drift_product_bug` 零误修）。
+- **真实云端原生多模态 VLM 消融（阿里云百炼 `deepseek-v4.1-flash-1214`，7 场景）**：**7/7** 命中预期、**FP=0**（9 次视觉调用、6,399 `image_tokens`、总耗时 14.66s、估算成本 \$0.003）；在 `v5_relocated_multi` 上 VLM 将改版按钮匹配分由 **0.849 提升至 0.975**；在 `v8_missing_control` 上主动返回 `candidate=null`；在 `v7_ambiguous_buttons` 与 `v9b_drift_product_bug` 上结合分差与后端态复验保持零误修。
+- **自然语言需求直通与防作弊门禁**：真实 `deepseek-v4.1-flash-1214` 从 [examples/order.md](examples/order.md) 100% 精确提取合同并完成自愈与归因复核（`agrees_with_rule=true`，耗时 7.57s，\$0.0007）；离线 CI 对抗实验验证注入 `@pytest.mark.xfail` 被守卫直接拦截（`guard_blocked`）。
 - **AgentBench-Lite 反向评测**：正向 4/4 通过（`pass@1 = 1.0`），移除生成用例的负对照被状态评分拒绝（0/1）。
 
 ## 快速开始
@@ -98,7 +101,8 @@ uv run --locked testpilot-mcp   # MCP stdio 暴露 4 个工具
 设置 `TESTPILOT_MODEL_BASE_URL`、`TESTPILOT_MODEL_NAME`、`TESTPILOT_VLM_MODEL_NAME`（可选）与 `TESTPILOT_MODEL_API_KEY` 后，CLI/Web 控制面与评测脚本自动启用真实模型并记录 Token/时延/成本遥测：
 
 ```bash
-uv run --locked python benchmarks/llm_ablation.py --mode live --out .testpilot/llm_live
+# 运行完整云端真实 LLM + 原生 VLM 端到端基准（含自然语言需求、双模块 mutmut、7 场景视觉消融）
+uv run --locked python benchmarks/live_llm_benchmark.py --out .testpilot/llm_live
 ```
 
 ## 复现全套验证与基准
